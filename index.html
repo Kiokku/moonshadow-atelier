@@ -279,14 +279,14 @@
                 </span>
               </a>
 
-              <button type="button" class="ticket-card ticket-slot02 is-dashed-ticket" id="hero-ticket-next" data-select-entry="1">
-                <span class="ticket-stub is-empty">
+              <button type="button" class="ticket-card ticket-slot02 is-return-built" id="hero-ticket-next" data-select-entry="1">
+                <span class="ticket-stub">
                   <small lang="en">NEXT</small>
                   <strong>02</strong>
                 </span>
                 <span class="ticket-body">
-                  <span class="ticket-name">02 升降工作桌</span>
-                  <span class="ticket-meta">规划中 · 点击切换预览</span>
+                  <span class="ticket-name">02 桌面光轴主机架</span>
+                  <span class="ticket-meta">已完工 · 点击切换查看</span>
                 </span>
               </button>
             </div>
@@ -316,7 +316,7 @@
       <section class="archive-band reveal-section" id="catalog-section">
         <div class="band-head">
           <h2 class="band-title">全部作品</h2>
-          <p class="band-meta" id="catalog-meta-readout">已完工 1 件 · 规划中 4 件 · 点击任意卡片即可切换展示</p>
+          <p class="band-meta" id="catalog-meta-readout">已完工 2 件 · 规划中 4 件 · 点击任意卡片即可切换展示</p>
         </div>
         <div class="roster-grid" id="pieces-roster"></div>
       </section>
@@ -354,7 +354,7 @@
 
         <div class="persistent-caution-strip" role="note">
           <span class="danger-stamp">下单注意</span>
-          <p class="caution-text">附件里保留的 4 份早期 <strong>4040 / P01–P06</strong> 旧稿与现行 <strong>v2.3（3030/2020）</strong> 不通用，不要混进嘉立创订单；洞洞板隔柱请配 <strong>M5×30</strong> 螺钉，不要买 L35。</p>
+          <p class="caution-text" id="caution-text">附件里保留的 4 份早期 <strong>4040 / P01–P06</strong> 旧稿与现行 <strong>v2.3（3030/2020）</strong> 不通用，不要混进嘉立创订单；洞洞板隔柱请配 <strong>M5×30</strong> 螺钉，不要买 L35。</p>
           <button type="button" class="btn-caution-link" id="jump-archived-tab">查看 4 份旧版文件</button>
         </div>
 
@@ -386,10 +386,10 @@
           </div>
 
           <div class="panels-stack">
-            <!-- Panel 1: All 12 Production Files -->
+            <!-- Panel 1: All Production Files -->
             <div role="tabpanel" aria-labelledby="tab-files">
               <div class="panel-surface">
-                <p class="panel-lead">以下 12 份文件均对应现行 <strong>v2.3</strong> 版本，可直接用于嘉立创 FA 下单、木板与亚克力 CNC 下料，或打开 3D 安装教程按步骤拼装。</p>
+                <p class="panel-lead" id="panel-files-lead">以下 12 份文件均对应现行 <strong>v2.3</strong> 版本，可直接用于嘉立创 FA 下单、木板与亚克力 CNC 下料，或打开 3D 安装教程按步骤拼装。</p>
                 <div class="ledger-tickets-grid" id="production-files-grid"></div>
               </div>
             </div>
@@ -441,19 +441,19 @@
                 <div class="budget-ledger-bar">
                   <dl class="budget-stats">
                     <div>
-                      <dt>铝型材（57 根 + 44 处加工）</dt>
+                      <dt id="budget-lbl-extrusion">铝型材（57 根 + 44 处加工）</dt>
                       <dd id="budget-extrusion">¥603.38</dd>
                     </div>
                     <div>
-                      <dt>标准件与紧固件（26 项）</dt>
+                      <dt id="budget-lbl-hardware">标准件与紧固件（26 项）</dt>
                       <dd id="budget-hardware">¥383.61</dd>
                     </div>
                     <div>
-                      <dt>粗纹长虹亚克力 ×2</dt>
+                      <dt id="budget-lbl-acrylic">粗纹长虹亚克力 ×2</dt>
                       <dd id="budget-acrylic">¥28.28</dd>
                     </div>
                     <div class="is-total">
-                      <dt>2026-12-17 嘉立创含税参考</dt>
+                      <dt id="budget-lbl-total">2026-12-17 嘉立创含税参考</dt>
                       <dd id="budget-total">¥1,015.27 <small>若杯篮自带滑轨则 ¥976.83</small></dd>
                     </div>
                   </dl>
@@ -504,20 +504,20 @@
               <div class="panel-surface">
                 <div class="engineering-alert" role="note">
                   <span class="alert-badge">螺钉长度提醒</span>
-                  <p>4 mm 洞洞板经 20 mm 隔柱直锁立柱前槽，请用 <strong>M5×30</strong>（不要买 L35，会顶到底）；台面 6 片薄不锈钢 L 片锁 3030 顶槽，只用 <strong>M5×8 / M5×10</strong>（不要用 L16）。</p>
+                  <p id="external-alert-text">4 mm 洞洞板经 20 mm 隔柱直锁立柱前槽，请用 <strong>M5×30</strong>（不要买 L35，会顶到底）；台面 6 片薄不锈钢 L 片锁 3030 顶槽，只用 <strong>M5×8 / M5×10</strong>（不要用 L16）。</p>
                 </div>
                 <ul class="external-grid" id="external-buys-list"></ul>
               </div>
             </div>
 
-            <!-- Panel 5: Archived Early 4040 Drafts -->
+            <!-- Panel 5: Archived Early Drafts -->
             <div role="tabpanel" aria-labelledby="tab-archived" hidden="until-found">
               <div class="panel-surface">
                 <div class="archive-danger-banner" role="note">
-                  <span class="danger-stamp">已停用</span>
+                  <span class="danger-stamp" id="archive-banner-stamp">已停用</span>
                   <div>
-                    <h3>以下 4 份是早期 4040 或旧版板件历史稿</h3>
-                    <p>仅作设计演进留底，里面的 4040 截面、490 mm 洞洞板宽度以及 P01–P06 连接板都与现行 v2.3（3030/2020）不兼容，下单时请跳过。</p>
+                    <h3 id="archive-banner-title">以下 4 份是早期 4040 或旧版板件历史稿</h3>
+                    <p id="archive-banner-desc">仅作设计演进留底，里面的 4040 截面、490 mm 洞洞板宽度以及 P01–P06 连接板都与现行 v2.3（3030/2020）不兼容，下单时请跳过。</p>
                   </div>
                 </div>
                 <ul class="archive-list" id="archived-files-list"></ul>

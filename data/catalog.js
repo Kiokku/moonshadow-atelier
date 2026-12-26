@@ -38,7 +38,10 @@ window.ATELIER_CATALOG = {
         "jlcfaDate": "2026-12-17 含税",
         "extrusionCost": "¥603.38",
         "hardwareCost": "¥383.61",
-        "acrylicCost": "¥28.28（粗纹长虹）"
+        "acrylicCost": "¥28.28（粗纹长虹）",
+        "stepShort": "86MB",
+        "dxfMeta": "960×450 台面 · 510×274×2",
+        "acrylicLabel": "粗纹长虹亚克力 ×2"
       },
       "materials": [
         {
@@ -1209,33 +1212,607 @@ window.ATELIER_CATALOG = {
           "spec": "20×20×2 mm 无凸台 L 片（配 M5×8/10）+ 4 条 412×16×1 mm 背胶 EVA",
           "note": "替代 14 套重型角码固定台面与左仓隔板"
         }
+      ],
+      "cautionHtml": "附件里保留的 4 份早期 <strong>4040 / P01–P06</strong> 旧稿与现行 <strong>v2.3（3030/2020）</strong> 不通用，不要混进嘉立创订单；洞洞板隔柱请配 <strong>M5×30</strong> 螺钉，不要买 L35。",
+      "externalAlertHtml": "4 mm 洞洞板经 20 mm 隔柱直锁立柱前槽，请用 <strong>M5×30</strong>（不要买 L35，会顶到底）；台面 6 片薄不锈钢 L 片锁 3030 顶槽，只用 <strong>M5×8 / M5×10</strong>（不要用 L16）。"
+    },
+    {
+      "id": "mac-mini-rack",
+      "number": "02",
+      "status": "production",
+      "version": "v1.1",
+      "badge": "已完工 · v1.1",
+      "title": "桌面光轴主机架",
+      "subtitle": "2020 欧标型材、前部 Ø8 实心镀铬光轴配 SK8 立式开槽支座、第一层 Mac mini M4 + MC60 Pro 全镂空前后留空散热仓、右侧宜家孔洞洞板与加高悬空顶板",
+      "basePath": "furniture/mac-mini-rack",
+      "heroPlate": "assets/plates/hero-mac-mini-rack.png",
+      "heroPlateWebp": "assets/plates/hero-mac-mini-rack.webp",
+      "tutorialUrl": "furniture/mac-mini-rack/output/桌面光轴主机架_3D模块化安装教程.html",
+      "envelopeMm": {
+        "w": 250,
+        "d": 382.8,
+        "h": 400
+      },
+      "summary": {
+        "profileSystem": "2020 欧标 + Ø8 光轴",
+        "profileBars": 13,
+        "profileMeters": "3.690 m (2020) + 0.750 m (Ø8 光轴)",
+        "machiningOps": 4,
+        "oemParts": 309,
+        "oemFamilies": 16,
+        "clashes": 0,
+        "jlcfaTotal": "¥215.60",
+        "jlcfaTotalAlt": "含 5mm 亚克力与双箱全套预估 ¥375–420",
+        "jlcfaDate": "2026-12-26 参考",
+        "extrusionCost": "¥61.95",
+        "hardwareCost": "¥153.65",
+        "acrylicLabel": "5mm 磨砂亚克力 3 份 DXF（外发）",
+        "acrylicCost": "约 ¥95–125",
+        "stepShort": "22MB",
+        "dxfMeta": "顶板 250×350 · 洞洞板 · 镂空盒"
+      },
+      "cautionHtml": "前部光轴采用 <strong>SK8 标准立式开槽支座</strong>（孔距 32 mm 竖锁前立柱槽，每枚 2×M5×10）；右侧 5 mm 磨砂洞洞板配 <strong>M5×30</strong>（勿买 L35）；三层铝角条托轨配 <strong>EDDM-M4-L6</strong> 超薄头螺钉。",
+      "externalAlertHtml": "下两层选用<strong>外高 65 mm 无把手矮款平口周转箱</strong>（内 258×160×60），使第一层底部形成高达 45 mm 的冷风进风腔；右侧洞洞板配 Ø12×20 隔柱 + M5×30；第一层散热盒建议 10 mm M3 铝方块免胶组装。",
+      "materials": [
+        {
+          "name": "欧标 2020 主框架",
+          "spec": "TXCJ-H6-2020 · 13 根 / 3.690 m · 仅 4 处立柱底端 M6 攻牙",
+          "tone": "aluminum"
+        },
+        {
+          "name": "前部 Ø8 光轴与 SK8 开槽支座",
+          "spec": "SFJ8-L250 ×3 + 6 枚 SK8 立式开槽铝合金支座 + 12 块银色 L&T 连接板",
+          "tone": "chrome"
+        },
+        {
+          "name": "5 mm 磨砂亚克力三套件",
+          "spec": "250×350 悬空顶板 + 230×155 宜家孔洞洞板 + 第一层 65 mm 高前后 0 门槛镂空盒",
+          "tone": "acrylic"
+        },
+        {
+          "name": "下两层矮款无把手周转箱",
+          "spec": "外 300×200×65 / 内 258×160×60 ×2（无抠手孔）+ 6 根 20×20×2 铝角条与铁氟龙带",
+          "tone": "crate"
+        },
+        {
+          "name": "夏季散热与理线设计",
+          "spec": "底部 45 mm 进风腔 + 底板 45 槽孔 + 顶板 34.5 mm 360° 排风缝 + 背面 120 mm 无梁直出",
+          "tone": "felt"
+        }
+      ],
+      "renders": [
+        {
+          "title": "整机装配总览（侧板+加高顶板合体）",
+          "tag": "整机总览",
+          "caption": "主体 250×382.8×400 mm（含右侧洞洞板 275 mm），前部配 6 枚标准 SK8 立式开槽光轴支座与 65 mm 矮款无把手周转箱。",
+          "src": "furniture/mac-mini-rack/output/step/整机装配总览.png"
+        },
+        {
+          "title": "三层抽屉与散热盒全拉出",
+          "tag": "三层抽拉",
+          "caption": "三层箱盒均越过前部 Ø8 实心光轴与 SK8 支座顺滑抽出，通过 60 / 140 / 220 mm 行程 0 碰撞实核。",
+          "src": "furniture/mac-mini-rack/output/step/三层抽屉全拉出预览.png"
+        },
+        {
+          "title": "第一层前后留空镂空散热盒与主机",
+          "tag": "主机散热仓",
+          "caption": "65 mm 高 5 mm 磨砂亚克力免胶机械盒，前 150 / 后 160 mm 全高 0 mm 门槛留空，海备思 MC60 Pro 与 Mac mini M4 零遮挡。",
+          "src": "furniture/mac-mini-rack/output/step/第一层镂空散热盒与主机细节.png"
+        },
+        {
+          "title": "背面 120 mm 全敞口走线与槽内角槽件",
+          "tag": "背面走线",
+          "caption": "最上层后横梁压在 Z255–275（盒底下方），背面 120 mm 无横梁直出电源/雷电/HDMI 线，6 只 TPDG-206-D5 隐形锁合。",
+          "src": "furniture/mac-mini-rack/output/step/背面无遮挡走线与槽内连接.png"
+        },
+        {
+          "title": "右侧 230×155 宜家孔洞洞板与耳机挂钩",
+          "tag": "右侧洞洞板",
+          "caption": "4 根 Ø12×20 隔柱直锁中/上侧梁外槽，避开四角 L&T 连接板各留 10 mm，60 mm 耳机挂钩自然垂挂离桌约 50 mm。",
+          "src": "furniture/mac-mini-rack/output/step/右侧洞洞板与耳机挂钩特写.png"
+        },
+        {
+          "title": "前部 SK8 光轴支座与铝角条托轨",
+          "tag": "骨架与托轨",
+          "caption": "6 枚标准 SK8 开槽支座竖装直锁前立柱槽，配合 6 根 20×20×2 阳极氧化铝角条 + 0.5 mm 铁氟龙顺滑胶带替代 3D 打印滑轨。",
+          "src": "furniture/mac-mini-rack/output/step/前部光轴外骨骼与角条托轨.png"
+        },
+        {
+          "title": "底部 45 mm 进风腔与 45 槽孔镂空底板仰视",
+          "tag": "底部风道",
+          "caption": "搭配 65 mm 矮箱后底部冷风腔高达 45 mm，冷空气直吹底板 45 个散热槽孔，中心预留 4 孔 8010 静音 USB 风扇升级位。",
+          "src": "furniture/mac-mini-rack/output/step/底部全镂空散热底板仰视.png"
+        },
+        {
+          "title": "5 mm 磨砂亚克力 3 份 1:1 DXF 激光下料总览",
+          "tag": "激光下料图",
+          "caption": "包含悬空顶板（250×350）、右侧宜家孔洞洞板（230×155）及第一层 65 mm 散热盒 7 件套展开轮廓，全部闭环无误。",
+          "src": "furniture/mac-mini-rack/output/step/亚克力板件1比1激光下料总览.png"
+        }
+      ],
+      "productionFiles": [
+        {
+          "code": "3D",
+          "format": "HTML",
+          "size": "离线 938.2 KB",
+          "name": "3D 模块化安装教程 & STEP 检查器",
+          "desc": "309 个实模零件，9 步入位动画，支持三层独立拉抽、爆炸图、风道剖切与主机显示开关",
+          "path": "furniture/mac-mini-rack/output/桌面光轴主机架_3D模块化安装教程.html",
+          "action": "open"
+        },
+        {
+          "code": "STEP",
+          "format": "STEP",
+          "size": "21.6 MB",
+          "name": "桌面光轴主机架_整机装配.step",
+          "desc": "309 个实体全装配体（含标准 SK8 光轴支座与原厂 2020 截面），静态与三层抽拉 0 碰撞",
+          "path": "furniture/mac-mini-rack/output/step/桌面光轴主机架_整机装配.step",
+          "action": "download"
+        },
+        {
+          "code": "DXF-1",
+          "format": "DXF",
+          "size": "16.9 KB",
+          "name": "悬空顶板_250x350_5mm.dxf",
+          "desc": "5 mm 磨砂亚克力加高悬空顶板 1:1 切割图（四角 R10 + 4×Ø5.5 沉孔位）",
+          "path": "furniture/mac-mini-rack/output/dxf/悬空顶板_250x350_5mm.dxf",
+          "action": "download"
+        },
+        {
+          "code": "DXF-2",
+          "format": "DXF",
+          "size": "32.2 KB",
+          "name": "右侧洞洞板_230x155_宜家孔_5mm.dxf",
+          "desc": "5 mm 磨砂亚克力右侧宜家 SKÅDIS 洞洞板（23 槽孔 + 4 固定孔，避让四角 L&T 板）",
+          "path": "furniture/mac-mini-rack/output/dxf/右侧洞洞板_230x155_宜家孔_5mm.dxf",
+          "action": "download"
+        },
+        {
+          "code": "DXF-3",
+          "format": "DXF",
+          "size": "63.8 KB",
+          "name": "第一层镂空散热盒_5mm亚克力展开件.dxf",
+          "desc": "7 件展开套图：45 槽孔底板 + 预留 8010 风扇孔 + 60 mm 通风侧板 + 前后 0 门槛窄耳",
+          "path": "furniture/mac-mini-rack/output/dxf/第一层镂空散热盒_5mm亚克力展开件.dxf",
+          "action": "download"
+        },
+        {
+          "code": "BOM",
+          "format": "XLSX",
+          "size": "7.1 KB",
+          "name": "嘉立创FA_BOM批量导入表.xlsx",
+          "desc": "16 项嘉立创 FA 2020 连接件、Ø8 光轴、SK8 支座与紧固件一键批量导入表",
+          "path": "furniture/mac-mini-rack/output/fabrication/嘉立创FA_BOM批量导入表.xlsx",
+          "action": "download"
+        },
+        {
+          "code": "TXT",
+          "format": "TXT",
+          "size": "2.0 KB",
+          "name": "嘉立创FA_文本粘贴导入.txt",
+          "desc": "可直接粘贴到嘉立创 FA 批量选型框的料号与数量文本",
+          "path": "furniture/mac-mini-rack/output/fabrication/嘉立创FA_文本粘贴导入.txt",
+          "action": "download"
+        },
+        {
+          "code": "CUT",
+          "format": "CSV",
+          "size": "1.3 KB",
+          "name": "型材切料与攻牙.csv",
+          "desc": "13 根欧标 2020 型材切长、坐标与 4 处底端 M6 攻牙明细（净长 3.69 m）",
+          "path": "furniture/mac-mini-rack/output/fabrication/型材切料与攻牙.csv",
+          "action": "download"
+        },
+        {
+          "code": "NODE",
+          "format": "CSV",
+          "size": "2.5 KB",
+          "name": "节点连接明细.csv",
+          "desc": "12 块外置 L&T 平板连接件与 6 只背面隐形角槽件 TPDG-206-D5 交点坐标",
+          "path": "furniture/mac-mini-rack/output/fabrication/节点连接明细.csv",
+          "action": "download"
+        },
+        {
+          "code": "DOC-1",
+          "format": "MD",
+          "size": "9.5 KB",
+          "name": "采购分单与预算.md",
+          "desc": "嘉立创 FA、亚克力激光切割与淘宝外购完整分单、避坑提醒与预算汇总",
+          "path": "furniture/mac-mini-rack/采购分单与预算.md",
+          "action": "open"
+        },
+        {
+          "code": "DOC-2",
+          "format": "MD",
+          "size": "5.6 KB",
+          "name": "加工与紧固件说明.md",
+          "desc": "三轴坐标系、夏季散热风道实测净空、螺钉长度硬规则与 9 步组装顺序",
+          "path": "furniture/mac-mini-rack/加工与紧固件说明.md",
+          "action": "open"
+        }
+      ],
+      "archivedFiles": [],
+      "cutList": [
+        {
+          "id": "P01",
+          "group": "frame",
+          "purpose": "左前立柱",
+          "sku": "TXCJ-H6-2020",
+          "lengthMm": 300,
+          "axis": "Z",
+          "startOp": "M6x1 深15",
+          "endOp": "直切",
+          "sideOp": "无"
+        },
+        {
+          "id": "P02",
+          "group": "frame",
+          "purpose": "左后立柱",
+          "sku": "TXCJ-H6-2020",
+          "lengthMm": 300,
+          "axis": "Z",
+          "startOp": "M6x1 深15",
+          "endOp": "直切",
+          "sideOp": "无"
+        },
+        {
+          "id": "P03",
+          "group": "frame",
+          "purpose": "右前立柱",
+          "sku": "TXCJ-H6-2020",
+          "lengthMm": 300,
+          "axis": "Z",
+          "startOp": "M6x1 深15",
+          "endOp": "直切",
+          "sideOp": "无"
+        },
+        {
+          "id": "P04",
+          "group": "frame",
+          "purpose": "右后立柱",
+          "sku": "TXCJ-H6-2020",
+          "lengthMm": 300,
+          "axis": "Z",
+          "startOp": "M6x1 深15",
+          "endOp": "直切",
+          "sideOp": "无"
+        },
+        {
+          "id": "S01",
+          "group": "frame",
+          "purpose": "左侧第3层承重梁",
+          "sku": "TXCJ-H6-2020",
+          "lengthMm": 310,
+          "axis": "Y",
+          "startOp": "直切",
+          "endOp": "直切",
+          "sideOp": "无"
+        },
+        {
+          "id": "S02",
+          "group": "frame",
+          "purpose": "左侧第2层承重梁",
+          "sku": "TXCJ-H6-2020",
+          "lengthMm": 310,
+          "axis": "Y",
+          "startOp": "直切",
+          "endOp": "直切",
+          "sideOp": "无"
+        },
+        {
+          "id": "S03",
+          "group": "frame",
+          "purpose": "左侧第1层承重梁",
+          "sku": "TXCJ-H6-2020",
+          "lengthMm": 310,
+          "axis": "Y",
+          "startOp": "直切",
+          "endOp": "直切",
+          "sideOp": "无"
+        },
+        {
+          "id": "S04",
+          "group": "frame",
+          "purpose": "右侧第3层承重梁",
+          "sku": "TXCJ-H6-2020",
+          "lengthMm": 310,
+          "axis": "Y",
+          "startOp": "直切",
+          "endOp": "直切",
+          "sideOp": "无"
+        },
+        {
+          "id": "S05",
+          "group": "frame",
+          "purpose": "右侧第2层承重梁",
+          "sku": "TXCJ-H6-2020",
+          "lengthMm": 310,
+          "axis": "Y",
+          "startOp": "直切",
+          "endOp": "直切",
+          "sideOp": "无"
+        },
+        {
+          "id": "S06",
+          "group": "frame",
+          "purpose": "右侧第1层承重梁",
+          "sku": "TXCJ-H6-2020",
+          "lengthMm": 310,
+          "axis": "Y",
+          "startOp": "直切",
+          "endOp": "直切",
+          "sideOp": "无"
+        },
+        {
+          "id": "R01",
+          "group": "frame",
+          "purpose": "背面第3层横梁(盒底下方不挡线)",
+          "sku": "TXCJ-H6-2020",
+          "lengthMm": 210,
+          "axis": "X",
+          "startOp": "直切",
+          "endOp": "直切",
+          "sideOp": "无"
+        },
+        {
+          "id": "R02",
+          "group": "frame",
+          "purpose": "背面第2层横梁(盒底下方不挡线)",
+          "sku": "TXCJ-H6-2020",
+          "lengthMm": 210,
+          "axis": "X",
+          "startOp": "直切",
+          "endOp": "直切",
+          "sideOp": "无"
+        },
+        {
+          "id": "R03",
+          "group": "frame",
+          "purpose": "背面第1层横梁(盒底下方不挡线)",
+          "sku": "TXCJ-H6-2020",
+          "lengthMm": 210,
+          "axis": "X",
+          "startOp": "直切",
+          "endOp": "直切",
+          "sideOp": "无"
+        }
+      ],
+      "bomList": [
+        {
+          "index": 1,
+          "code": "A01",
+          "sku": "TPDD-S2-206-2020L",
+          "name": "欧标2020 5孔平板L型连接板 (60×60×4mm) [左右上下四角共8块]",
+          "qty": 8,
+          "category": "铝型材配件",
+          "unitPrice": 3.6,
+          "subtotal": 28.8,
+          "leadTime": "参考含税 · 复刻原型外露L板"
+        },
+        {
+          "index": 2,
+          "code": "A02",
+          "sku": "TPDD-S2-206-2020T",
+          "name": "欧标2020 5孔平板T型连接板 (60×60×4mm) [左右中层共4块]",
+          "qty": 4,
+          "category": "铝型材配件",
+          "unitPrice": 3.8,
+          "subtotal": 15.2,
+          "leadTime": "参考含税 · 复刻原型外露T板"
+        },
+        {
+          "index": 3,
+          "code": "A03",
+          "sku": "TPDG-206-D5",
+          "name": "欧标2020免打孔L型内置角槽连接件 (25×25 含2-M5顶丝) [背面3根横梁两端]",
+          "qty": 6,
+          "category": "铝型材配件",
+          "unitPrice": 0.6045,
+          "subtotal": 3.63,
+          "leadTime": "实核含税 · 现货免打孔零凸出"
+        },
+        {
+          "index": 4,
+          "code": "A04",
+          "sku": "TPDP-G1-2020",
+          "name": "欧标2020塑胶端盖 (浅灰/黑) [4根立柱顶端封口,购6留备件]",
+          "qty": 6,
+          "category": "铝型材配件",
+          "unitPrice": 0.25,
+          "subtotal": 1.5,
+          "leadTime": "参考含税 · 现货"
+        },
+        {
+          "index": 5,
+          "code": "A05",
+          "sku": "DABU-D25-M6-L20",
+          "name": "橡胶防滑底可调金属杯脚 (Ø24~25 M6×20 带锁紧螺母) [4根立柱底端]",
+          "qty": 4,
+          "category": "铝型材配件",
+          "unitPrice": 3.2,
+          "subtotal": 12.8,
+          "leadTime": "参考含税 · 现货"
+        },
+        {
+          "index": 6,
+          "code": "B01",
+          "sku": "SFJ8-L250",
+          "name": "镀硬铬实心直线光轴 Ø8×L250mm [前部三层标志性外骨骼横杆]",
+          "qty": 3,
+          "category": "直线运动零件",
+          "unitPrice": 6.8,
+          "subtotal": 20.4,
+          "leadTime": "参考含税 · 实心镀铬有分量"
+        },
+        {
+          "index": 7,
+          "code": "B02",
+          "sku": "SK8",
+          "name": "标准立式开槽Ø8铝合金光轴支座 SK8 (42×14×32.8 孔距32直锁2020前槽) [前部6处]",
+          "qty": 6,
+          "category": "直线运动零件",
+          "unitPrice": 4.8,
+          "subtotal": 28.8,
+          "leadTime": "参考含税 · 1:1 复刻原型开槽支座"
+        },
+        {
+          "index": 8,
+          "code": "C01",
+          "sku": "TPAA-N-6-M5",
+          "name": "欧标2020槽6 T型螺母 M5 [L/T板60+SK8双孔12+洞洞板4+顶板柱4=80,拍90]",
+          "qty": 90,
+          "category": "铝型材配件",
+          "unitPrice": 0.09,
+          "subtotal": 8.1,
+          "leadTime": "参考含税 · 现货"
+        },
+        {
+          "index": 9,
+          "code": "C02",
+          "sku": "TPAB-N-6-M4",
+          "name": "欧标2020槽6后装弹珠螺母 M4 [6根角条托轨需18个,拍20留备件]",
+          "qty": 20,
+          "category": "铝型材配件",
+          "unitPrice": 0.2981,
+          "subtotal": 5.96,
+          "leadTime": "实核含税 · 现货"
+        },
+        {
+          "index": 10,
+          "code": "C03",
+          "sku": "EDLG-S1-M5-L8",
+          "name": "304不锈钢平圆头内六角螺钉 M5×8 [12块L/T连接板共60颗,还原光头螺丝]",
+          "qty": 100,
+          "category": "紧固件",
+          "unitPrice": 0.085,
+          "subtotal": 8.5,
+          "leadTime": "参考含税 · 起订100"
+        },
+        {
+          "index": 11,
+          "code": "C04",
+          "sku": "EDLA-S1-M5-L10",
+          "name": "304不锈钢圆柱头内六角螺钉 M5×10 [6枚SK8支座上下耳各1共12颗锁前立柱槽]",
+          "qty": 20,
+          "category": "紧固件",
+          "unitPrice": 0.12,
+          "subtotal": 2.4,
+          "leadTime": "参考含税 · 起订20"
+        },
+        {
+          "index": 12,
+          "code": "C05",
+          "sku": "EDDM-M4-L6",
+          "name": "超薄头内六角机螺钉 M4×6 [6根20×20×2铝角条托轨锁2020槽,需18拍20]",
+          "qty": 20,
+          "category": "紧固件",
+          "unitPrice": 0.355,
+          "subtotal": 7.1,
+          "leadTime": "实核含税 · 防顶2020槽底"
+        },
+        {
+          "index": 13,
+          "code": "C06",
+          "sku": "EDLG-S1-M5-L30",
+          "name": "304不锈钢平圆头内六角螺钉 M5×30 [5mm洞洞板+20mm隔柱+垫片=26.2mm,需4拍20]",
+          "qty": 20,
+          "category": "紧固件",
+          "unitPrice": 0.2179,
+          "subtotal": 4.36,
+          "leadTime": "实核含税 · 切勿用L35防顶槽底"
+        },
+        {
+          "index": 14,
+          "code": "C07",
+          "sku": "EPDA-S1W-K-5",
+          "name": "304不锈钢加大平垫圈 M5 (外径15mm) [右侧亚克力洞洞板4点缓冲防裂]",
+          "qty": 20,
+          "category": "紧固件",
+          "unitPrice": 0.055,
+          "subtotal": 1.1,
+          "leadTime": "参考含税 · 现货"
+        },
+        {
+          "index": 15,
+          "code": "C08",
+          "sku": "EDLH-S1-M5-L12",
+          "name": "304不锈钢沉头内六角螺钉 M5×12 [5mm悬空顶板锁4根Ø12×120支柱顶]",
+          "qty": 20,
+          "category": "紧固件",
+          "unitPrice": 0.11,
+          "subtotal": 2.2,
+          "leadTime": "参考含税 · 齐平不刮底"
+        },
+        {
+          "index": 16,
+          "code": "C09",
+          "sku": "EMSC-S1-M5-L14",
+          "name": "304不锈钢无头紧定螺柱 M5×14 [4根顶板支柱底锁上层2020侧梁顶槽]",
+          "qty": 20,
+          "category": "紧固件",
+          "unitPrice": 0.14,
+          "subtotal": 2.8,
+          "leadTime": "参考含税 · 双头连接柱底与T螺母"
+        }
+      ],
+      "externalBuys": [
+        {
+          "item": "5 mm 磨砂透明亚克力 3 份 DXF 激光切割（共 9 块）",
+          "spec": "悬空顶板 250×350 ×1 · 右侧宜家孔洞洞板 230×155 ×1 · 第一层 65 mm 高镂空散热盒 7 件套",
+          "note": "上传 3 份 1:1 DXF 合单切割（约 ¥95–125），顶板 4 孔可请商家顺做 90° M5 沉孔"
+        },
+        {
+          "item": "矮款无把手平口周转箱（下两层抽屉）",
+          "spec": "外径 300×200×65 mm / 内径 258×160×60 mm（四面封闭加强筋无把手孔），2 只",
+          "note": "下单前核对外宽 ≤ 200 mm、外长 ≤ 300 mm、外高 65–70 mm（底部给主机仓留足 45 mm 进风腔）"
+        },
+        {
+          "item": "20×20×2 mm 阳极氧化铝角条托轨 + 背胶铁氟龙顺滑胶带",
+          "spec": "铝角条切长 306 mm × 6 根（单面 3×Ø4.5 孔）+ 15 mm 宽 × 0.5 mm 厚铁氟龙带 1 卷",
+          "note": "替代原型 3D 打印滑轨，倒 L 安装托面齐平侧梁顶，配 EDDM-M4-L6 静音顺滑抽拉"
+        },
+        {
+          "item": "铝合金顶板支柱 + 右侧洞洞板空心隔柱",
+          "spec": "Ø12×120 mm 双端 M5 内牙银色氧化柱 × 4 + Ø12×20 mm 通孔 Ø5.5 空心隔柱 × 4",
+          "note": "选本色喷砂氧化银与 2020 型材同色；洞洞板隔柱配 BOM 中 M5×30（切勿买 L35）"
+        },
+        {
+          "item": "10 mm 铝合金 M3 连接方块 + M3×10 螺钉（第一层散热盒免胶组装）",
+          "spec": "10×10×10 mm 六面/三面 M3 铝方块 × 10 颗 + M3×10 不锈钢螺钉 30 颗",
+          "note": "纯机械锁合第一层亚克力散热盒，耐夏季高热不脱胶、方便整盒拆卸清洗"
+        },
+        {
+          "item": "宜家 SKÅDIS 耳机挂钩（+ 选配 8010 静音 USB 散热风扇）",
+          "spec": "适配 5×15 mm 宜家槽孔、外伸 ~60 mm 耳机架；选配 80×80×10 mm 5V USB 风扇",
+          "note": "耳机挂于上排中槽离桌约 50 mm；盛夏高负载时风扇可直接拧入底板预留 71.5×71.5 四孔"
+        }
       ]
     }
   ],
   "upcomingSlots": [
     {
-      "number": "02",
+      "number": "03",
       "slug": "standing-desk",
       "title": "升降工作桌",
       "profile": "4040 / 3030 欧标",
       "note": "准备做一张带隐藏走线槽和理线篮的桌面框架，承重按双屏加主机留出余量。"
     },
     {
-      "number": "03",
+      "number": "04",
       "slug": "media-console",
       "title": "影音电视柜",
       "profile": "3030 / 2020 欧标",
       "note": "低重心矮柜，预留功放与游戏机的散热风道和背面理线空间。"
     },
     {
-      "number": "04",
+      "number": "05",
       "slug": "rolling-cart",
       "title": "手冲移动推车",
       "profile": "2020 欧标 + 静音脚轮",
       "note": "窄身三层小推车，放磨豆机、手冲壶和日常工具，方便在桌边移动。"
     },
     {
-      "number": "05",
+      "number": "06",
       "slug": "open-bookshelf",
       "title": "通顶开放书架",
       "profile": "3030 欧标",

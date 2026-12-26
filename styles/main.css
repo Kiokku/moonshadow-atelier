@@ -609,7 +609,7 @@ a {
   margin: 0;
   font-family: var(--font-display);
   font-weight: 700;
-  font-size: 3.274cqw;
+  font-size: 3.02cqw;
   line-height: 1.16;
   letter-spacing: 0.015em;
   color: #efe8d8;
@@ -1756,6 +1756,14 @@ a {
 
 .swatch-felt {
   background: linear-gradient(180deg, #4f5764 0%, #313742 100%);
+}
+
+.swatch-chrome {
+  background: linear-gradient(180deg, #f3f7fc 0%, #9ca9b8 48%, #e4ebf2 100%);
+}
+
+.swatch-crate {
+  background: linear-gradient(135deg, #d8a724 0%, #d8a724 48%, #234b86 52%, #234b86 100%);
 }
 
 .material-copy {

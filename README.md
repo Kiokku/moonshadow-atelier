@@ -32,6 +32,13 @@ moonshadow-atelier/
     │       ├── dxf/            # 1:1 木板 / 亚克力 CNC 下料图
     │       ├── fabrication/    # 切料攻牙 CSV + 嘉立创 BOM.xlsx
     │       └── *_3D模块化安装教程.html
+    ├── mac-mini-rack/          # 02 桌面光轴主机架 v1.1（Mac mini M4 + MC60 Pro 散热定制）
+    │   ├── cad/                # build123d / ezdxf / 离线 WebGL2 教程与渲染管线
+    │   └── output/
+    │       ├── step/           # 20.7 MB 整机 STEP + 8 张多角度渲染与 DXF 下料总览
+    │       ├── dxf/            # 悬空顶板 / 右侧宜家孔洞洞板 / 第一层镂空散热盒 3 份 1:1 DXF
+    │       ├── fabrication/    # 13 根 2020 切料攻牙 CSV + 16 项嘉立创 BOM.xlsx
+    │       └── *_3D模块化安装教程.html
     └── <next-furniture>/       # 后续新增家具独立目录
 ```
 

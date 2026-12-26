@@ -180,7 +180,7 @@
     const ticketsStack = $('#hero-tickets-stack');
 
     const isPlanned = entry.kind === 'planned';
-    if (options.isInitial && !isPlanned && activeEntryIndex === 0 && allEntries[1]?.kind === 'planned') {
+    if (options.isInitial && !isPlanned && activeEntryIndex === 0) {
       return;
     }
     stage?.classList.toggle('is-planned-view', isPlanned);
@@ -248,17 +248,21 @@
       const stepAttrs = isExternalUrl(stepFile?.path)
         ? `href="${stepHref}" target="_blank" rel="noopener"`
         : `href="${stepHref}" download`;
+      const dxfFiles = piece.productionFiles.filter(f => f.format === 'DXF');
+      const stepShort = piece.summary.stepShort || (stepFile?.size ? stepFile.size.split(' ')[0] : 'STEP');
+      const dxfMeta = piece.summary.dxfMeta || `${dxfFiles.length} 份 1:1 激光/CNC 图纸`;
+      const nextIsBuilt = nextEntry.kind === 'built';
       if (ticketsStack) {
         ticketsStack.innerHTML = `
           <a class="ticket-card ticket-step" ${stepAttrs}>
             <span class="ticket-stub">
               <strong>STEP</strong>
               <span class="stub-dot" aria-hidden="true">·</span>
-              <small>86MB</small>
+              <small>${escapeHtml(stepShort)}</small>
             </span>
             <span class="ticket-body">
-              <span class="ticket-name">整机 STEP 86MB</span>
-              <span class="ticket-meta">3030/2020 装配体 · ${escapeHtml(piece.version)}</span>
+              <span class="ticket-name">整机 STEP ${escapeHtml(stepShort)}</span>
+              <span class="ticket-meta">${escapeHtml(piece.summary.profileSystem)}装配体 · ${escapeHtml(piece.version)}</span>
             </span>
           </a>
 
@@ -266,11 +270,11 @@
             <span class="ticket-stub">
               <strong>DXF</strong>
               <span class="stub-dot" aria-hidden="true">·</span>
-              <small>2 张</small>
+              <small>${dxfFiles.length} 张</small>
             </span>
             <span class="ticket-body">
-              <span class="ticket-name">DXF 下料图 ×2</span>
-              <span class="ticket-meta">960×450 台面 · 510×274×2</span>
+              <span class="ticket-name">DXF 下料图 ×${dxfFiles.length}</span>
+              <span class="ticket-meta">${escapeHtml(dxfMeta)}</span>
             </span>
           </a>
 
@@ -286,14 +290,14 @@
             </span>
           </a>
 
-          <button type="button" class="ticket-card ticket-slot02 is-dashed-ticket" data-select-entry="${nextIdx}">
-            <span class="ticket-stub is-empty">
+          <button type="button" class="ticket-card ticket-slot02 ${nextIsBuilt ? 'is-return-built' : 'is-dashed-ticket'}" data-select-entry="${nextIdx}">
+            <span class="ticket-stub ${nextIsBuilt ? '' : 'is-empty'}">
               <small lang="en">NEXT</small>
               <strong>${escapeHtml(nextEntry.number)}</strong>
             </span>
             <span class="ticket-body">
               <span class="ticket-name">${escapeHtml(nextEntry.number)} ${escapeHtml(nextEntry.title)}</span>
-              <span class="ticket-meta">${nextEntry.kind === 'planned' ? '规划中 · 点击切换预览' : '已完工 · 点击切换查看'}</span>
+              <span class="ticket-meta">${nextIsBuilt ? '已完工 · 点击切换查看' : '规划中 · 点击切换预览'}</span>
             </span>
           </button>
         `;
@@ -700,15 +704,19 @@
 
     const archList = $('#archived-files-list');
     if (archList) {
-      archList.innerHTML = piece.archivedFiles.map(a => `
-        <li class="archive-row">
-          <span class="archive-stamp">已停用</span>
-          <div class="archive-info">
-            <a href="${encodeAssetPath(a.path)}" target="_blank" rel="noopener">${escapeHtml(a.name)}</a>
-            <p>${escapeHtml(a.reason)}</p>
-          </div>
-        </li>
-      `).join('');
+      if (!piece.archivedFiles || piece.archivedFiles.length === 0) {
+        archList.innerHTML = '';
+      } else {
+        archList.innerHTML = piece.archivedFiles.map(a => `
+          <li class="archive-row">
+            <span class="archive-stamp">已停用</span>
+            <div class="archive-info">
+              <a href="${encodeAssetPath(a.path)}" target="_blank" rel="noopener">${escapeHtml(a.name)}</a>
+              <p>${escapeHtml(a.reason)}</p>
+            </div>
+          </li>
+        `).join('');
+      }
     }
   }
 
@@ -907,19 +915,68 @@
     if (plannedNotice) plannedNotice.hidden = true;
 
     const setTxt = (id, val) => { const el = $(id); if (el) el.textContent = val; };
+    const setHtml = (id, val) => { const el = $(id); if (el) el.innerHTML = val; };
+    const archCount = (piece.archivedFiles || []).length;
     setTxt('#count-files', String(piece.productionFiles.length));
     setTxt('#count-cut', String(piece.cutList.length));
     setTxt('#count-bom', String(piece.bomList.length));
     setTxt('#count-ext', String(piece.externalBuys.length));
-    setTxt('#count-arch', String(piece.archivedFiles.length));
+    setTxt('#count-arch', String(archCount));
     setTxt('#gallery-meta-readout', `${piece.renders.length} 张整机与节点渲染图 · 点击放大查看`);
     setTxt('#ledger-meta-readout', `${piece.summary.profileBars} 根型材 · ${piece.summary.machiningOps} 处加工 · ${piece.bomList.length} 项 BOM · ${piece.summary.jlcfaDate} ${piece.summary.jlcfaTotal}`);
+
+    // Dynamic piece-specific caution, budget labels, external alert, archive notice, and table filters
+    if (piece.cautionHtml) setHtml('#caution-text', piece.cautionHtml);
+    const jumpArchBtn = $('#jump-archived-tab');
+    if (jumpArchBtn) {
+      jumpArchBtn.hidden = archCount === 0;
+      jumpArchBtn.textContent = `查看 ${archCount} 份旧版文件`;
+    }
+    setHtml('#panel-files-lead', `以下 ${piece.productionFiles.length} 份文件均对应现行 <strong>${escapeHtml(piece.version)}</strong> 版本，可直接用于嘉立创 FA 下单、板材与亚克力切割，或打开 3D 安装教程按步骤拼装。`);
+    setTxt('#budget-lbl-extrusion', `铝型材（${piece.summary.profileBars} 根 + ${piece.summary.machiningOps} 处加工）`);
+    setTxt('#budget-lbl-hardware', `标准件与紧固件（${piece.bomList.length} 项）`);
+    setTxt('#budget-lbl-acrylic', piece.summary.acrylicLabel || '亚克力板件');
+    setTxt('#budget-lbl-total', `${piece.summary.jlcfaDate} 嘉立创参考`);
     setTxt('#budget-extrusion', piece.summary.extrusionCost);
     setTxt('#budget-hardware', piece.summary.hardwareCost);
     setTxt('#budget-acrylic', piece.summary.acrylicCost);
     const totalEl = $('#budget-total');
     if (totalEl) {
-      totalEl.innerHTML = `${escapeHtml(piece.summary.jlcfaTotal)} <small>${escapeHtml(piece.summary.jlcfaTotalAlt)}</small>`;
+      totalEl.innerHTML = `${escapeHtml(piece.summary.jlcfaTotal)} <small>${escapeHtml(piece.summary.jlcfaTotalAlt || '')}</small>`;
+    }
+    if (piece.externalAlertHtml) setHtml('#external-alert-text', piece.externalAlertHtml);
+    if (archCount === 0) {
+      setTxt('#archive-banner-stamp', '无旧稿');
+      setTxt('#archive-banner-title', `当前 ${piece.version} 为首个正式版，暂无停用旧稿`);
+      setTxt('#archive-banner-desc', '本作品所有图纸、DXF 与 BOM 均为现行有效版本，可直接按清单采购拼装。');
+    } else {
+      setTxt('#archive-banner-stamp', '已停用');
+      setTxt('#archive-banner-title', `以下 ${archCount} 份是早期历史旧稿`);
+      setTxt('#archive-banner-desc', '仅作设计演进留底，尺寸与结构件与现行版本不兼容，下单时请跳过。');
+    }
+
+    // Refresh cut-list & BOM dropdown options for the active piece
+    const cutSearch = $('#cut-search-input');
+    const cutGroup = $('#cut-group-filter');
+    const bomSearch = $('#bom-search-input');
+    const bomCat = $('#bom-cat-filter');
+    if (cutSearch) cutSearch.value = '';
+    if (bomSearch) bomSearch.value = '';
+    if (cutGroup) {
+      const groupNames = { frame: '主框架 / 承重梁', lower: '下层抽屉（2020）', middle: '中层抽屉（2020）' };
+      const uniqueGroups = Array.from(new Set(piece.cutList.map(r => r.group)));
+      cutGroup.innerHTML = [
+        `<option value="all">全部 ${piece.cutList.length} 根型材</option>`,
+        `<option value="machined">只看需要攻牙或沉孔</option>`,
+        ...uniqueGroups.map(g => `<option value="${escapeHtml(g)}">${escapeHtml(groupNames[g] || g)}</option>`),
+      ].join('');
+    }
+    if (bomCat) {
+      const uniqueCats = Array.from(new Set(piece.bomList.map(r => r.category)));
+      bomCat.innerHTML = [
+        `<option value="all">全部 ${piece.bomList.length} 项 BOM</option>`,
+        ...uniqueCats.map(c => `<option value="${escapeHtml(c)}">${escapeHtml(c)}</option>`),
+      ].join('');
     }
 
     renderMaterials(piece);
