@@ -2010,11 +2010,23 @@ a {
 /* Panels share single grid cell, zero gap, zero padding/border on [role="tabpanel"] itself */
 .panels-stack {
   display: grid;
+  align-items: start;
 }
 
 .panels-stack > [role="tabpanel"] {
   grid-area: 1 / 1;
   min-width: 0;
+}
+
+.panels-stack > [role="tabpanel"]:not([hidden]) {
+  position: relative;
+  z-index: 1;
+}
+
+/* Prevent hidden="until-found" panels from stretching over or intercepting pointer events without using display:none / visibility:hidden */
+.panels-stack > [role="tabpanel"][hidden="until-found"] {
+  pointer-events: none;
+  z-index: 0;
 }
 
 .panel-surface {

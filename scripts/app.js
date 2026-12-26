@@ -729,6 +729,22 @@
     const tabs = $$('[role="tab"]', tablist);
     const panels = tabs.map(t => document.querySelector(`[aria-labelledby="${t.id}"]`));
 
+    function syncPanelFocusability(panel, isSelected) {
+      if (!panel) return;
+      if (!isSelected) {
+        panel.removeAttribute('tabindex');
+        return;
+      }
+      const hasFocusable = Boolean(
+        panel.querySelector('a[href], button:not([disabled]), input:not([disabled]), select:not([disabled]), textarea:not([disabled]), [tabindex]:not([tabindex="-1"])')
+      );
+      if (hasFocusable) {
+        panel.removeAttribute('tabindex');
+      } else {
+        panel.tabIndex = 0;
+      }
+    }
+
     function selectTab(targetTab, shouldFocus = false) {
       tabs.forEach((tab, idx) => {
         const isSelected = tab === targetTab;
@@ -742,6 +758,7 @@
           } else {
             panel.hidden = 'until-found';
           }
+          syncPanelFocusability(panel, isSelected);
         }
       });
       targetTab.scrollIntoView({ block: 'nearest', inline: 'nearest', container: 'nearest' });
@@ -924,6 +941,8 @@
     setTxt('#count-arch', String(archCount));
     setTxt('#gallery-meta-readout', `${piece.renders.length} 张整机与节点渲染图 · 点击放大查看`);
     setTxt('#ledger-meta-readout', `${piece.summary.profileBars} 根型材 · ${piece.summary.machiningOps} 处加工 · ${piece.bomList.length} 项 BOM · ${piece.summary.jlcfaDate} ${piece.summary.jlcfaTotal}`);
+    setTxt('#cut-table-caption', `${piece.number} ${piece.title} ${piece.cutList.length} 根铝型材切料长度与端面攻牙沉孔明细`);
+    setTxt('#bom-table-caption', `${piece.number} ${piece.title} 嘉立创 FA ${piece.bomList.length} 项标准件批量导入清单与含税参考价`);
 
     // Dynamic piece-specific caution, budget labels, external alert, archive notice, and table filters
     if (piece.cautionHtml) setHtml('#caution-text', piece.cautionHtml);
