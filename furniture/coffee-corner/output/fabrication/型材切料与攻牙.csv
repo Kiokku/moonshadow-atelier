@@ -1,0 +1,58 @@
+﻿编号,分组,用途,型材料号,切长mm,长度方向,最小X,最小Y,最小Z,起端,末端,侧面加工
+F01,frame,3030 upright,TXCK-H6-3030,787,Z,0,0,45,M8x1.25 深20,直切,无
+F02,frame,3030 upright,TXCK-H6-3030,787,Z,0,420,45,M8x1.25 深20,直切,无
+F03,frame,3030 upright,TXCK-H6-3030,787,Z,450,0,45,M8x1.25 深20,直切,无
+F04,frame,3030 upright,TXCK-H6-3030,1390,Z,450,420,45,M8x1.25 深20,M8x1.25 深20,无
+F05,frame,3030 upright,TXCK-H6-3030,787,Z,930,0,45,M8x1.25 深20,直切,无
+F06,frame,3030 upright,TXCK-H6-3030,1390,Z,930,420,45,M8x1.25 深20,M8x1.25 深20,无
+F07,frame,3030 left crossmember,TXCK-H6-3030,420,X,30,0,80,直切,直切,无
+F08,frame,3030 right crossmember,TXCK-H6-3030,450,X,480,0,80,直切,直切,无
+F09,frame,3030 left crossmember,TXCK-H6-3030,420,X,30,420,80,直切,直切,无
+F10,frame,3030 right crossmember,TXCK-H6-3030,450,X,480,420,80,直切,直切,无
+F11,frame,3030 longitudinal frame beam,TXCK-H6-3030,390,Y,0,30,80,直切,直切,无
+F12,frame,3030 longitudinal frame beam,TXCK-H6-3030,390,Y,450,30,80,直切,直切,无
+F13,frame,3030 longitudinal frame beam,TXCK-H6-3030,390,Y,930,30,80,直切,直切,无
+F14,frame,3030 left crossmember,TXCK-H6-3030,420,X,30,0,802,直切,直切,无
+F15,frame,3030 right crossmember,TXCK-H6-3030,450,X,480,0,802,直切,直切,无
+F16,frame,3030 left crossmember,TXCK-H6-3030,420,X,30,420,802,直切,直切,无
+F17,frame,3030 right crossmember,TXCK-H6-3030,450,X,480,420,802,直切,直切,无
+F18,frame,3030 longitudinal frame beam,TXCK-H6-3030,390,Y,0,30,802,直切,直切,无
+F19,frame,3030 longitudinal frame beam,TXCK-H6-3030,390,Y,450,30,802,直切,直切,无
+F20,frame,3030 longitudinal frame beam,TXCK-H6-3030,390,Y,930,30,802,直切,直切,无
+F21,frame,3030 left shelf beam,TXCK-H6-3030,420,X,30,0,430,直切,直切,无
+F22,frame,3030 left shelf beam,TXCK-H6-3030,420,X,30,420,430,直切,直切,无
+F23,frame,3030 left side reinforcement,TXCK-H6-3030,390,Y,0,30,430,直切,直切,无
+F24,frame,3030 lower slide support,TXCK-H6-3030,390,Y,450,30,120,直切,直切,无
+F25,frame,3030 lower slide support,TXCK-H6-3030,390,Y,930,30,120,直切,直切,无
+F26,frame,3030 middle slide support,TXCK-H6-3030,390,Y,450,30,340,直切,直切,无
+F27,frame,3030 middle slide support,TXCK-H6-3030,390,Y,930,30,340,直切,直切,无
+F28,frame,3030 basket slide support,TXCK-H6-3030,390,Y,450,30,620,直切,直切,无
+F29,frame,3030 basket slide support,TXCK-H6-3030,390,Y,930,30,620,直切,直切,无
+F30,frame,3030 top rear crossmember,TXCK-H6-3030,450,X,480,420,1435,M8x1.25 深20,M8x1.25 深20,无
+D1-01,lower,2020 front horizontal,TXCJ-H6-2020,383.8,X,513.1,40,125,M6x1 深15,M6x1 深15,无
+D1-02,lower,2020 front horizontal,TXCJ-H6-2020,383.8,X,513.1,40,295,M6x1 深15,M6x1 深15,无
+D1-03,lower,2020 front upright,TXCJ-H6-2020,150,Z,493.1,40,145,M6x1 深15,M6x1 深15,Z=90mm处 JLCFA标准Z6孔: Ø6.5通孔+前侧Ø11沉孔深6.5(锁上侧梁)
+D1-04,lower,2020 front upright,TXCJ-H6-2020,150,Z,896.9,40,145,M6x1 深15,M6x1 深15,Z=90mm处 JLCFA标准Z6孔: Ø6.5通孔+前侧Ø11沉孔深6.5(锁上侧梁)
+D1-05,lower,2020 inner rear horizontal,TXCJ-H6-2020,383.8,X,513.1,370,125,直切,直切,无
+D1-06,lower,2020 inner rear horizontal,TXCJ-H6-2020,383.8,X,513.1,370,225,直切,直切,无
+D1-07,lower,2020 rear upright,TXCJ-H6-2020,80,Z,493.1,370,145,直切,直切,无
+D1-08,lower,2020 full-length lower side beam,TXCJ-H6-2020,330,Y,493.1,60,125,M6x1 深15,直切,无
+D1-09,lower,2020 full-length upper side beam,TXCJ-H6-2020,330,Y,493.1,60,225,M6x1 深15,直切,无
+D1-10,lower,2020 rear upright,TXCJ-H6-2020,80,Z,896.9,370,145,直切,直切,无
+D1-11,lower,2020 full-length lower side beam,TXCJ-H6-2020,330,Y,896.9,60,125,M6x1 深15,直切,无
+D1-12,lower,2020 full-length upper side beam,TXCJ-H6-2020,330,Y,896.9,60,225,M6x1 深15,直切,无
+D2-01,middle,2020 front horizontal,TXCJ-H6-2020,383.8,X,513.1,40,345,M6x1 深15,M6x1 深15,无
+D2-02,middle,2020 front horizontal,TXCJ-H6-2020,383.8,X,513.1,40,515,M6x1 深15,M6x1 深15,无
+D2-03,middle,2020 front upright,TXCJ-H6-2020,150,Z,493.1,40,365,M6x1 深15,M6x1 深15,Z=90mm处 JLCFA标准Z6孔: Ø6.5通孔+前侧Ø11沉孔深6.5(锁上侧梁)
+D2-04,middle,2020 front upright,TXCJ-H6-2020,150,Z,896.9,40,365,M6x1 深15,M6x1 深15,Z=90mm处 JLCFA标准Z6孔: Ø6.5通孔+前侧Ø11沉孔深6.5(锁上侧梁)
+D2-05,middle,2020 inner rear horizontal,TXCJ-H6-2020,383.8,X,513.1,370,345,直切,直切,无
+D2-06,middle,2020 inner rear horizontal,TXCJ-H6-2020,383.8,X,513.1,370,445,直切,直切,无
+D2-07,middle,2020 rear upright,TXCJ-H6-2020,80,Z,493.1,370,365,直切,直切,无
+D2-08,middle,2020 full-length lower side beam,TXCJ-H6-2020,330,Y,493.1,60,345,M6x1 深15,直切,无
+D2-09,middle,2020 full-length upper side beam,TXCJ-H6-2020,330,Y,493.1,60,445,M6x1 深15,直切,无
+D2-10,middle,2020 rear upright,TXCJ-H6-2020,80,Z,896.9,370,365,直切,直切,无
+D2-11,middle,2020 full-length lower side beam,TXCJ-H6-2020,330,Y,896.9,60,345,M6x1 深15,直切,无
+D2-12,middle,2020 full-length upper side beam,TXCJ-H6-2020,330,Y,896.9,60,445,M6x1 深15,直切,无
+F31,frame,Lamp hood cantilever arm,TXCK-H6-3030,170,Y,450,250,1435,M8x1.25 深20,M8x1.25 深20,无
+F32,frame,Lamp hood cantilever arm,TXCK-H6-3030,170,Y,930,250,1435,M8x1.25 深20,M8x1.25 深20,无
+F33,frame,Lamp hood front crossmember,TXCK-H6-3030,450,X,480,220,1435,M8x1.25 深20,M8x1.25 深20,无

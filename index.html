@@ -1,0 +1,581 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>月影工坊 · 铝型材家具图录</title>
+  <meta name="description" content="自制铝型材模块化家具图纸与采购清单展示页：收录 01 号咖啡角置物架 v2.3 整机 STEP 模型、1:1 DXF 下料图、嘉立创 FA BOM 表与离线 3D 安装教程，后续家具持续更新。">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%230d161e'/%3E%3Cpath d='M19 6a10 10 0 1 0 7 17.2A8 8 0 1 1 19 6Z' fill='%23c89b4d'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="styles/main.css">
+</head>
+<body>
+  <a class="skip-link visually-hidden" href="#hero-headline">跳至主要内容</a>
+
+  <!-- Narrow-Viewport Sticky Header -->
+  <header class="mobile-header">
+    <div class="mobile-header-inner">
+      <a class="mobile-brand" href="#catalog-top">
+        <span class="mobile-brand-name">月影工坊</span>
+        <span class="mobile-brand-sub">铝型材家具图录</span>
+      </a>
+      <nav class="mobile-nav" aria-label="快捷目录">
+        <button
+          class="mobile-menu-btn"
+          type="button"
+          popovertarget="mobile-nav-menu"
+          popovertargetaction="toggle"
+          aria-controls="mobile-nav-menu"
+        >
+          <svg class="mobile-menu-icon" viewBox="0 0 20 20" aria-hidden="true">
+            <line x1="3" y1="5.5" x2="17" y2="5.5"/>
+            <line x1="3" y1="10" x2="17" y2="10"/>
+            <line x1="3" y1="14.5" x2="17" y2="14.5"/>
+          </svg>
+          <span>目录</span>
+        </button>
+        <ul id="mobile-nav-menu" class="mobile-nav-menu" popover="auto">
+          <li><a href="#catalog-section" aria-current="page">全部作品</a></li>
+          <li><a id="mobile-nav-3d" href="furniture/coffee-corner/output/%E5%92%96%E5%95%A1%E8%A7%92%E7%BD%AE%E7%89%A9%E6%9E%B6_3D%E6%A8%A1%E5%9D%97%E5%8C%96%E5%AE%89%E8%A3%85%E6%95%99%E7%A8%8B.html" target="_blank" rel="noopener">3D 教程</a></li>
+          <li><a href="#gallery-section">实模图集</a></li>
+          <li><a href="#fabrication-section">图纸与下料</a></li>
+          <li><a href="#bom-section">嘉立创 BOM</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main-content">
+    <section class="hero-stage" id="catalog-top" aria-label="当前作品展示">
+      <div class="hero-frame">
+        <!-- Left Navigation Rail -->
+        <aside class="nav-rail" aria-label="工坊目录">
+          <div class="rail-inner-frame">
+            <div class="brand-block">
+              <p class="brand-name">月影工坊</p>
+              <p class="brand-sub">铝型材家具图录</p>
+            </div>
+
+            <div class="caliper-emblem" aria-hidden="true">
+              <img class="caliper-emblem-img" src="assets/plates/caliper-emblem.png" alt="" width="600" height="430">
+            </div>
+
+            <div class="rail-divider" aria-hidden="true"></div>
+
+            <nav class="site-nav" aria-label="页面目录">
+              <ul class="nav-list">
+                <li>
+                  <a class="nav-link is-active" href="#catalog-section" aria-current="page">
+                    <svg class="nav-icon" viewBox="0 0 20 20" aria-hidden="true">
+                      <rect x="3" y="3" width="14" height="14" rx="1.5"/>
+                      <line x1="6.5" y1="7" x2="13.5" y2="7"/>
+                      <line x1="6.5" y1="10" x2="13.5" y2="10"/>
+                      <line x1="6.5" y1="13" x2="11" y2="13"/>
+                    </svg>
+                    <span>全部作品</span>
+                  </a>
+                </li>
+                <li>
+                  <a class="nav-link" id="hero-nav-3d" href="furniture/coffee-corner/output/%E5%92%96%E5%95%A1%E8%A7%92%E7%BD%AE%E7%89%A9%E6%9E%B6_3D%E6%A8%A1%E5%9D%97%E5%8C%96%E5%AE%89%E8%A3%85%E6%95%99%E7%A8%8B.html" target="_blank" rel="noopener">
+                    <svg class="nav-icon" viewBox="0 0 20 20" aria-hidden="true">
+                      <polygon points="10,2.5 16.5,6.2 16.5,13.8 10,17.5 3.5,13.8 3.5,6.2"/>
+                      <polyline points="3.5,6.2 10,10 16.5,6.2"/>
+                      <line x1="10" y1="10" x2="10" y2="17.5"/>
+                    </svg>
+                    <span>3D 教程</span>
+                  </a>
+                </li>
+                <li>
+                  <a class="nav-link" href="#gallery-section">
+                    <svg class="nav-icon" viewBox="0 0 20 20" aria-hidden="true">
+                      <rect x="3" y="4" width="14" height="12" rx="1.5"/>
+                      <circle cx="7.5" cy="8.2" r="1.2"/>
+                      <polyline points="3.8,14 8.5,10 11.8,12.8 14,11 16.5,14"/>
+                    </svg>
+                    <span>实模图集</span>
+                  </a>
+                </li>
+                <li>
+                  <a class="nav-link" href="#fabrication-section">
+                    <svg class="nav-icon" viewBox="0 0 20 20" aria-hidden="true">
+                      <path d="M5 3h7l3 3v11H5z"/>
+                      <polyline points="12,3 12,6 15,6"/>
+                      <line x1="7.5" y1="10" x2="12.5" y2="10"/>
+                      <line x1="7.5" y1="13" x2="11.5" y2="13"/>
+                    </svg>
+                    <span>图纸下料</span>
+                  </a>
+                </li>
+                <li>
+                  <a class="nav-link" href="#bom-section">
+                    <svg class="nav-icon" viewBox="0 0 20 20" aria-hidden="true">
+                      <ellipse cx="10" cy="5.5" rx="5.5" ry="2.2"/>
+                      <path d="M4.5 5.5v4.5c0 1.2 2.5 2.2 5.5 2.2s5.5-1 5.5-2.2V5.5"/>
+                      <path d="M4.5 10v4.5c0 1.2 2.5 2.2 5.5 2.2s5.5-1 5.5-2.2V10"/>
+                    </svg>
+                    <span>嘉立创 BOM</span>
+                  </a>
+                </li>
+              </ul>
+            </nav>
+
+            <div class="rail-divider-bottom" aria-hidden="true"></div>
+
+            <div class="nav-status-box">
+              <p class="status-title"><span class="status-dot" id="hero-status-dot" aria-hidden="true"></span><span id="hero-status-title">v2.3 · 751 件无碰撞</span></p>
+              <p class="status-dims" id="hero-status-dims">981.9×460×1465 mm</p>
+              <p class="status-meta" id="hero-status-meta">3030 / 2020 欧标型材</p>
+            </div>
+          </div>
+        </aside>
+
+        <!-- Center Exhibition Stage -->
+        <div class="center-stage">
+          <span class="stage-crosshair tl" aria-hidden="true"></span>
+          <span class="stage-crosshair tr" aria-hidden="true"></span>
+          <span class="stage-crosshair bl" aria-hidden="true"></span>
+          <span class="stage-crosshair br" aria-hidden="true"></span>
+
+          <!-- Top Interactive Piece Switcher Strip -->
+          <div class="hero-piece-bar" role="region" aria-label="切换展示作品">
+            <button type="button" class="piece-arrow-btn" id="hero-prev-piece" aria-label="上一件作品">
+              <svg class="ui-icon" viewBox="0 0 16 16" aria-hidden="true"><polyline points="10,3 5,8 10,13"/></svg>
+            </button>
+            <div class="hero-piece-pills" id="hero-piece-pills"></div>
+            <button type="button" class="piece-arrow-btn" id="hero-next-piece" aria-label="下一件作品">
+              <svg class="ui-icon" viewBox="0 0 16 16" aria-hidden="true"><polyline points="6,3 11,8 6,13"/></svg>
+            </button>
+          </div>
+
+          <h1 class="hero-headline" id="hero-headline" tabindex="-1">01 咖啡角置物架</h1>
+          <p class="hero-specs" id="hero-specs">
+            981.9×460×1465 mm · 3030/2020 欧标<br>
+            嘉立创 <strong class="spec-price">¥1,015.27</strong> <span class="spec-ver">· v2.3</span>
+          </p>
+
+          <a class="hero-cta" id="hero-cta" href="furniture/coffee-corner/output/%E5%92%96%E5%95%A1%E8%A7%92%E7%BD%AE%E7%89%A9%E6%9E%B6_3D%E6%A8%A1%E5%9D%97%E5%8C%96%E5%AE%89%E8%A3%85%E6%95%99%E7%A8%8B.html" target="_blank" rel="noopener">
+            <svg class="cta-star" viewBox="0 0 12 12" aria-hidden="true"><path d="M6 0L7.4 4.6L12 6L7.4 7.4L6 12L4.6 7.4L0 6L4.6 4.6Z"/></svg>
+            <span id="hero-cta-label">打开 3D 安装教程</span>
+            <svg class="cta-star" viewBox="0 0 12 12" aria-hidden="true"><path d="M6 0L7.4 4.6L12 6L7.4 7.4L6 12L4.6 7.4L0 6L4.6 4.6Z"/></svg>
+          </a>
+
+          <button type="button" class="hero-cta hero-cta-back" id="hero-back-built" hidden>
+            <svg class="cta-star" viewBox="0 0 12 12" aria-hidden="true"><path d="M6 0L7.4 4.6L12 6L7.4 7.4L6 12L4.6 7.4L0 6L4.6 4.6Z"/></svg>
+            <span>回到 01 咖啡角置物架</span>
+            <svg class="cta-star" viewBox="0 0 12 12" aria-hidden="true"><path d="M6 0L7.4 4.6L12 6L7.4 7.4L6 12L4.6 7.4L0 6L4.6 4.6Z"/></svg>
+          </button>
+
+          <div class="hero-scale-ruler" id="hero-scale-ruler" aria-hidden="true">
+            <span class="ruler-dash d1"></span>
+            <span class="ruler-dash d2"></span>
+            <span class="ruler-dash d3"></span>
+            <div class="ruler-axis">
+              <span class="ruler-tick t0"></span>
+              <span class="ruler-tick t1"></span>
+              <span class="ruler-tick t2"></span>
+              <span class="ruler-tick t3"></span>
+              <span class="ruler-tick t4"></span>
+              <span class="ruler-tick t5"></span>
+              <span class="ruler-tick t6"></span>
+            </div>
+            <span class="ruler-lbl l1">20 mm</span>
+            <span class="ruler-lbl l2">15 mm</span>
+            <span class="ruler-lbl l3">20 mm</span>
+          </div>
+
+          <figure class="hero-rack-wrap" id="hero-rack-wrap">
+            <img
+              class="hero-rack-plate"
+              id="hero-rack-img"
+              src="assets/plates/hero-coffee-rack.png"
+              alt="01 咖啡角置物架 v2.3 整机装配模型，含 3030/2020 铝型材框架、海洋板台面、双层长虹亚克力抽屉、杯篮及顶灯洞洞板"
+              width="719"
+              height="1065"
+              fetchpriority="high"
+            >
+          </figure>
+
+          <!-- Planned Piece Blueprint Card (shown only when a planned piece 02-05 is selected) -->
+          <div class="hero-planned-stage" id="hero-planned-stage" hidden>
+            <div class="planned-blueprint-box">
+              <span class="planned-num" id="planned-stage-num">02</span>
+              <p class="planned-profile" id="planned-stage-profile">4040 / 3030 欧标</p>
+              <p class="planned-status-line">正在规划中 · 模型与图纸待整理</p>
+            </div>
+          </div>
+
+          <!-- Orthographic Millimeter Dimension Callouts -->
+          <div class="dim-height-label" id="dim-height-wrap" aria-hidden="true">
+            <span class="dim-vline"></span>
+            <span class="dim-vtext" id="hero-dim-h">1465 mm</span>
+          </div>
+          <div class="dim-width-line" id="dim-width-line" aria-hidden="true"></div>
+          <div class="dim-depth-line" id="dim-depth-line" aria-hidden="true"></div>
+          <div class="dim-width-label" id="hero-dim-w">981.9 mm</div>
+          <div class="dim-depth-label" id="hero-dim-d">460 mm</div>
+        </div>
+
+        <!-- Right Quick Downloads Column -->
+        <aside class="tickets-panel" aria-label="当前作品图纸与清单">
+          <div class="rail-inner-frame tickets-inner">
+            <header class="tickets-header">
+              <div class="tickets-title-row">
+                <span class="heading-ray ray-left" aria-hidden="true">
+                  <span class="ray-line"></span>
+                  <svg class="ray-star" viewBox="0 0 14 14"><path d="M7 0L8.5 5.5L14 7L8.5 8.5L7 14L5.5 8.5L0 7L5.5 5.5Z"/></svg>
+                </span>
+                <p class="tickets-title">图纸与清单</p>
+                <span class="heading-ray ray-right" aria-hidden="true">
+                  <svg class="ray-star" viewBox="0 0 14 14"><path d="M7 0L8.5 5.5L14 7L8.5 8.5L7 14L5.5 8.5L0 7L5.5 5.5Z"/></svg>
+                  <span class="ray-line"></span>
+                </span>
+              </div>
+              <p class="tickets-sub" lang="en">DRAWINGS &amp; BOM</p>
+              <div class="tickets-divider" aria-hidden="true">
+                <span class="divider-dot"></span>
+                <span class="divider-line"></span>
+                <span class="divider-dot"></span>
+              </div>
+            </header>
+
+            <div class="tickets-slot-stack" id="hero-tickets-stack">
+              <a class="ticket-card ticket-step" id="hero-ticket-step" href="https://github.com/Kiokku/moonshadow-atelier/releases/download/coffee-corner-v2.3/coffee-corner-v2.3-full-assembly.step" target="_blank" rel="noopener">
+                <span class="ticket-stub">
+                  <strong>STEP</strong>
+                  <span class="stub-dot" aria-hidden="true">·</span>
+                  <small>86MB</small>
+                </span>
+                <span class="ticket-body">
+                  <span class="ticket-name">整机 STEP 86MB</span>
+                  <span class="ticket-meta">3030/2020 装配体 · v2.3</span>
+                </span>
+              </a>
+
+              <a class="ticket-card ticket-dxf" id="hero-ticket-dxf" href="#fabrication-section">
+                <span class="ticket-stub">
+                  <strong>DXF</strong>
+                  <span class="stub-dot" aria-hidden="true">·</span>
+                  <small>2 张</small>
+                </span>
+                <span class="ticket-body">
+                  <span class="ticket-name">DXF 下料图 ×2</span>
+                  <span class="ticket-meta">960×450 台面 · 510×274×2</span>
+                </span>
+              </a>
+
+              <a class="ticket-card ticket-bom" id="hero-ticket-bom" href="furniture/coffee-corner/output/fabrication/%E5%98%89%E7%AB%8B%E5%88%9BFA_BOM%E6%89%B9%E9%87%8F%E5%AF%BC%E5%85%A5%E8%A1%A8.xlsx" download>
+                <span class="ticket-stub">
+                  <strong>XLSX</strong>
+                  <span class="stub-dot" aria-hidden="true">·</span>
+                  <small>BOM</small>
+                </span>
+                <span class="ticket-body">
+                  <span class="ticket-name">嘉立创 BOM.xlsx</span>
+                  <span class="ticket-meta">751 件 · ¥1,015.27</span>
+                </span>
+              </a>
+
+              <button type="button" class="ticket-card ticket-slot02 is-dashed-ticket" id="hero-ticket-next" data-select-entry="1">
+                <span class="ticket-stub is-empty">
+                  <small lang="en">NEXT</small>
+                  <strong>02</strong>
+                </span>
+                <span class="ticket-body">
+                  <span class="ticket-name">02 升降工作桌</span>
+                  <span class="ticket-meta">规划中 · 点击切换预览</span>
+                </span>
+              </button>
+            </div>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- Sticky Active-Piece Context Switcher Bar (keeps switching clear while scrolling below the fold) -->
+    <div class="sticky-piece-bar" id="sticky-piece-bar" role="region" aria-label="当前作品与切换栏">
+      <div class="sticky-piece-inner">
+        <div class="sticky-current">
+          <span class="sticky-label">当前作品</span>
+          <strong class="sticky-name" id="sticky-piece-name">01 咖啡角置物架</strong>
+          <span class="sticky-badge" id="sticky-piece-badge">已完工 · v2.3</span>
+        </div>
+        <div class="sticky-pills" id="sticky-piece-pills"></div>
+      </div>
+    </div>
+
+    <!-- =========================================================
+         BELOW THE FOLD: PIECE CATALOG, RENDERS, DRAWINGS & BOM
+         ========================================================= -->
+    <div class="atelier-flow">
+
+      <!-- BAND 1: INTERACTIVE PIECE SWITCHER & UPCOMING PLANS -->
+      <section class="archive-band reveal-section" id="catalog-section">
+        <div class="band-head">
+          <h2 class="band-title">全部作品</h2>
+          <p class="band-meta" id="catalog-meta-readout">已完工 1 件 · 规划中 4 件 · 点击任意卡片即可切换展示</p>
+        </div>
+        <div class="roster-grid" id="pieces-roster"></div>
+      </section>
+
+      <!-- HONEST EMPTY STATE WHEN A PLANNED PIECE (02-05) IS SELECTED -->
+      <section class="archive-band" id="planned-detail-notice" hidden>
+        <div class="planned-notice-box">
+          <div class="planned-notice-copy">
+            <h2 class="band-title" id="planned-notice-title">02 升降工作桌还在规划中</h2>
+            <p class="planned-notice-desc" id="planned-notice-desc">这件家具还在确定尺寸和结构方案，模型、多角度渲染图和嘉立创 BOM 完成后会直接更新到这里。</p>
+            <p class="planned-notice-spec" id="planned-notice-spec">计划采用型材：4040 / 3030 欧标</p>
+          </div>
+          <button type="button" class="btn-brass-sm" id="planned-return-btn">回到 01 咖啡角置物架查看完整图纸</button>
+        </div>
+      </section>
+
+      <!-- BAND 2: MATERIALS & 10-ANGLE RENDER GALLERY -->
+      <section class="archive-band reveal-section" id="gallery-section">
+        <div class="band-head">
+          <h2 class="band-title">材料与多角度实模</h2>
+          <p class="band-meta" id="gallery-meta-readout">10 张整机与节点渲染图 · 点击放大查看</p>
+        </div>
+
+        <ul class="materials-strip" id="materials-list" aria-label="当前作品材料与型材清单"></ul>
+
+        <div class="gallery-grid" id="render-gallery-grid"></div>
+      </section>
+
+      <!-- BAND 3: DRAWINGS, CUT LIST & JLCFA BOM -->
+      <section class="archive-band reveal-section" id="fabrication-section">
+        <div class="band-head" id="bom-section">
+          <h2 class="band-title">图纸、切料与嘉立创 BOM</h2>
+          <p class="band-meta" id="ledger-meta-readout">57 根型材 · 44 处加工 · 26 项 BOM · 2026-12-17 含税 ¥1,015.27</p>
+        </div>
+
+        <div class="persistent-caution-strip" role="note">
+          <span class="danger-stamp">下单注意</span>
+          <p class="caution-text">附件里保留的 4 份早期 <strong>4040 / P01–P06</strong> 旧稿与现行 <strong>v2.3（3030/2020）</strong> 不通用，不要混进嘉立创订单；洞洞板隔柱请配 <strong>M5×30</strong> 螺钉，不要买 L35。</p>
+          <button type="button" class="btn-caution-link" id="jump-archived-tab">查看 4 份旧版文件</button>
+        </div>
+
+        <div class="ledger-tabs">
+          <div class="ledger-tablist-wrap">
+            <div
+              id="ledger-tablist"
+              class="ledger-tablist"
+              focusgroup="tablist nomemory"
+              role="tablist"
+              aria-label="图纸与采购清单分类"
+            >
+              <button type="button" role="tab" id="tab-files" aria-selected="true" focusgroupstart tabindex="0">
+                全部文件 <span class="tab-count" id="count-files">12</span>
+              </button>
+              <button type="button" role="tab" id="tab-cut" aria-selected="false" tabindex="-1">
+                切料与攻牙 <span class="tab-count" id="count-cut">57</span>
+              </button>
+              <button type="button" role="tab" id="tab-bom" aria-selected="false" tabindex="-1">
+                嘉立创 BOM <span class="tab-count" id="count-bom">26</span>
+              </button>
+              <button type="button" role="tab" id="tab-external" aria-selected="false" tabindex="-1">
+                淘宝外购 <span class="tab-count" id="count-ext">6</span>
+              </button>
+              <button type="button" role="tab" id="tab-archived" aria-selected="false" tabindex="-1">
+                旧版归档 <span class="tab-count is-warn" id="count-arch">4</span>
+              </button>
+            </div>
+          </div>
+
+          <div class="panels-stack">
+            <!-- Panel 1: All 12 Production Files -->
+            <div role="tabpanel" aria-labelledby="tab-files">
+              <div class="panel-surface">
+                <p class="panel-lead">以下 12 份文件均对应现行 <strong>v2.3</strong> 版本，可直接用于嘉立创 FA 下单、木板与亚克力 CNC 下料，或打开 3D 安装教程按步骤拼装。</p>
+                <div class="ledger-tickets-grid" id="production-files-grid"></div>
+              </div>
+            </div>
+
+            <!-- Panel 2: 57-Bar Aluminum Cut & Machining Table -->
+            <div role="tabpanel" aria-labelledby="tab-cut" hidden="until-found">
+              <div class="panel-surface">
+                <div class="table-toolbar">
+                  <div class="tool-field">
+                    <label for="cut-search-input">搜索料号或位置</label>
+                    <input id="cut-search-input" type="search" placeholder="如：3030、2020、M8、Z6、立柱、灯框">
+                  </div>
+                  <div class="tool-field">
+                    <label for="cut-group-filter">按部位筛选</label>
+                    <select id="cut-group-filter">
+                      <option value="all">全部 57 根型材</option>
+                      <option value="machined">只看需要攻牙或沉孔</option>
+                      <option value="frame">主框架与灯框（3030）</option>
+                      <option value="lower">下层抽屉（2020）</option>
+                      <option value="middle">中层抽屉（2020）</option>
+                    </select>
+                  </div>
+                  <p class="toolbar-summary" id="cut-count-summary">共 57 根</p>
+                </div>
+
+                <div tabindex="0" role="region" aria-labelledby="cut-table-caption" class="table-wrapper">
+                  <table id="cut-table" class="data-table cut-table">
+                    <caption id="cut-table-caption" class="visually-hidden">01 咖啡角置物架 57 根铝型材切料长度与端面攻牙沉孔明细</caption>
+                    <thead>
+                      <tr>
+                        <th scope="col">序号</th>
+                        <th scope="col">部位</th>
+                        <th scope="col">型材料号</th>
+                        <th scope="col" class="num-col">切长</th>
+                        <th scope="col">端面攻牙</th>
+                        <th scope="col">侧面加工</th>
+                        <th scope="col">对应位置</th>
+                      </tr>
+                    </thead>
+                    <tbody id="cut-table-body"></tbody>
+                  </table>
+                </div>
+              </div>
+            </div>
+
+            <!-- Panel 3: 26-SKU JLCFA BOM Table -->
+            <div role="tabpanel" aria-labelledby="tab-bom" hidden="until-found">
+              <div class="panel-surface">
+                <div class="budget-ledger-bar">
+                  <dl class="budget-stats">
+                    <div>
+                      <dt>铝型材（57 根 + 44 处加工）</dt>
+                      <dd id="budget-extrusion">¥603.38</dd>
+                    </div>
+                    <div>
+                      <dt>标准件与紧固件（26 项）</dt>
+                      <dd id="budget-hardware">¥383.61</dd>
+                    </div>
+                    <div>
+                      <dt>粗纹长虹亚克力 ×2</dt>
+                      <dd id="budget-acrylic">¥28.28</dd>
+                    </div>
+                    <div class="is-total">
+                      <dt>2026-12-17 嘉立创含税参考</dt>
+                      <dd id="budget-total">¥1,015.27 <small>若杯篮自带滑轨则 ¥976.83</small></dd>
+                    </div>
+                  </dl>
+                  <button type="button" class="btn-brass-sm" id="copy-jlcfa-paste">
+                    复制嘉立创批量粘贴文本
+                  </button>
+                </div>
+
+                <div class="table-toolbar">
+                  <div class="tool-field">
+                    <label for="bom-search-input">搜索料号或配件</label>
+                    <input id="bom-search-input" type="search" placeholder="如：TPEA、DHJY、M5、滑轨、脚蹄">
+                  </div>
+                  <div class="tool-field">
+                    <label for="bom-cat-filter">零件品类</label>
+                    <select id="bom-cat-filter">
+                      <option value="all">全部 26 项 BOM</option>
+                      <option value="铝型材配件">铝型材配件</option>
+                      <option value="紧固件">紧固件</option>
+                      <option value="直线导轨/滑轨">直线导轨/滑轨</option>
+                    </select>
+                  </div>
+                  <p class="toolbar-summary" id="bom-count-summary">共 26 项</p>
+                </div>
+
+                <div tabindex="0" role="region" aria-labelledby="bom-table-caption" class="table-wrapper">
+                  <table id="bom-table" class="data-table bom-table">
+                    <caption id="bom-table-caption" class="visually-hidden">01 咖啡角置物架嘉立创 FA 26 项标准件批量导入清单与含税参考价</caption>
+                    <thead>
+                      <tr>
+                        <th scope="col">编号</th>
+                        <th scope="col">嘉立创料号</th>
+                        <th scope="col">名称与用途</th>
+                        <th scope="col" class="num-col">数量</th>
+                        <th scope="col" class="num-col">含税单价</th>
+                        <th scope="col" class="num-col">小计</th>
+                        <th scope="col">货期备注</th>
+                      </tr>
+                    </thead>
+                    <tbody id="bom-table-body"></tbody>
+                  </table>
+                </div>
+              </div>
+            </div>
+
+            <!-- Panel 4: External Buys & Hardware Notes -->
+            <div role="tabpanel" aria-labelledby="tab-external" hidden="until-found">
+              <div class="panel-surface">
+                <div class="engineering-alert" role="note">
+                  <span class="alert-badge">螺钉长度提醒</span>
+                  <p>4 mm 洞洞板经 20 mm 隔柱直锁立柱前槽，请用 <strong>M5×30</strong>（不要买 L35，会顶到底）；台面 6 片薄不锈钢 L 片锁 3030 顶槽，只用 <strong>M5×8 / M5×10</strong>（不要用 L16）。</p>
+                </div>
+                <ul class="external-grid" id="external-buys-list"></ul>
+              </div>
+            </div>
+
+            <!-- Panel 5: Archived Early 4040 Drafts -->
+            <div role="tabpanel" aria-labelledby="tab-archived" hidden="until-found">
+              <div class="panel-surface">
+                <div class="archive-danger-banner" role="note">
+                  <span class="danger-stamp">已停用</span>
+                  <div>
+                    <h3>以下 4 份是早期 4040 或旧版板件历史稿</h3>
+                    <p>仅作设计演进留底，里面的 4040 截面、490 mm 洞洞板宽度以及 P01–P06 连接板都与现行 v2.3（3030/2020）不兼容，下单时请跳过。</p>
+                  </div>
+                </div>
+                <ul class="archive-list" id="archived-files-list"></ul>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <div class="footer-brand">
+        <p class="footer-title">月影工坊 · 铝型材家具图录</p>
+        <p class="footer-sub">自制铝型材家具的图纸、切料表与采购清单，欢迎自取复刻。</p>
+      </div>
+      <div class="footer-links">
+        <a href="#catalog-top">回到顶部</a>
+        <a id="footer-link-3d" href="furniture/coffee-corner/output/%E5%92%96%E5%95%A1%E8%A7%92%E7%BD%AE%E7%89%A9%E6%9E%B6_3D%E6%A8%A1%E5%9D%97%E5%8C%96%E5%AE%89%E8%A3%85%E6%95%99%E7%A8%8B.html" target="_blank" rel="noopener">3D 安装教程</a>
+        <a id="footer-link-bom" href="furniture/coffee-corner/output/fabrication/%E5%98%89%E7%AB%8B%E5%88%9BFA_BOM%E6%89%B9%E9%87%8F%E5%AF%BC%E5%85%A5%E8%A1%A8.xlsx" download>下载 BOM.xlsx</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Native Modal Lightbox -->
+  <dialog id="render-lightbox" class="render-lightbox" closedby="any" aria-labelledby="lightbox-title">
+    <div class="lightbox-shell">
+      <header class="lightbox-head">
+        <div>
+          <h1 id="lightbox-title" class="lightbox-title">整机装配总览</h1>
+          <p id="lightbox-counter" class="lightbox-counter">1 / 10</p>
+        </div>
+        <form method="dialog">
+          <button type="submit" class="lightbox-close" autofocus aria-label="关闭大图">
+            <span>关闭</span>
+            <svg class="ui-icon" viewBox="0 0 16 16" aria-hidden="true"><line x1="4" y1="4" x2="12" y2="12"/><line x1="12" y1="4" x2="4" y2="12"/></svg>
+          </button>
+        </form>
+      </header>
+      <figure class="lightbox-stage">
+        <img id="lightbox-img" src="furniture/coffee-corner/output/step/%E6%95%B4%E6%9C%BA%E8%A3%85%E9%85%8D%E9%A2%84%E8%A7%88.png" alt="整机装配预览大图">
+        <figcaption id="lightbox-caption" class="lightbox-caption"></figcaption>
+      </figure>
+      <div class="lightbox-controls">
+        <button type="button" class="btn-outline-sm" id="lightbox-prev">
+          <svg class="ui-icon" viewBox="0 0 16 16" aria-hidden="true"><polyline points="10,3 5,8 10,13"/></svg>
+          <span>上一张</span>
+        </button>
+        <span class="lightbox-hint">方向键切换 · Esc 或点击空白关闭</span>
+        <button type="button" class="btn-outline-sm" id="lightbox-next">
+          <span>下一张</span>
+          <svg class="ui-icon" viewBox="0 0 16 16" aria-hidden="true"><polyline points="6,3 11,8 6,13"/></svg>
+        </button>
+      </div>
+    </div>
+  </dialog>
+
+  <div id="copy-toast" class="copy-toast" aria-hidden="true"></div>
+  <div id="live-announcer" class="visually-hidden" aria-live="polite" aria-atomic="true"></div>
+
+  <script src="data/catalog.js"></script>
+  <script src="scripts/app.js" defer></script>
+</body>
+</html>
