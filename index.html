@@ -6,6 +6,7 @@
   <title>月影工坊 · 铝型材家具图录</title>
   <meta name="description" content="自制铝型材模块化家具图纸与采购清单展示页：收录 01 号咖啡角置物架 v2.3 整机 STEP 模型、1:1 DXF 下料图、嘉立创 FA BOM 表与离线 3D 安装教程，后续家具持续更新。">
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%230d161e'/%3E%3Cpath d='M19 6a10 10 0 1 0 7 17.2A8 8 0 1 1 19 6Z' fill='%23c89b4d'/%3E%3C/svg%3E">
+  <link rel="preload" as="image" href="assets/plates/hero-coffee-rack.webp" type="image/webp" fetchpriority="high">
   <link rel="stylesheet" href="styles/main.css">
 </head>
 <body>
@@ -183,15 +184,19 @@
           </div>
 
           <figure class="hero-rack-wrap" id="hero-rack-wrap">
-            <img
-              class="hero-rack-plate"
-              id="hero-rack-img"
-              src="assets/plates/hero-coffee-rack.png"
-              alt="01 咖啡角置物架 v2.3 整机装配模型，含 3030/2020 铝型材框架、海洋板台面、双层长虹亚克力抽屉、杯篮及顶灯洞洞板"
-              width="719"
-              height="1065"
-              fetchpriority="high"
-            >
+            <picture class="hero-rack-picture" id="hero-rack-picture">
+              <source id="hero-rack-source" type="image/webp" srcset="assets/plates/hero-coffee-rack.webp">
+              <img
+                class="hero-rack-plate"
+                id="hero-rack-img"
+                src="assets/plates/hero-coffee-rack.png"
+                alt="01 咖啡角置物架 v2.3 整机装配模型，含 3030/2020 铝型材框架、海洋板台面、双层长虹亚克力抽屉、杯篮及顶灯洞洞板"
+                width="719"
+                height="1065"
+                fetchpriority="high"
+                decoding="sync"
+              >
+            </picture>
           </figure>
 
           <!-- Planned Piece Blueprint Card (shown only when a planned piece 02-05 is selected) -->
@@ -555,7 +560,7 @@
         </form>
       </header>
       <figure class="lightbox-stage">
-        <img id="lightbox-img" src="furniture/coffee-corner/output/step/%E6%95%B4%E6%9C%BA%E8%A3%85%E9%85%8D%E9%A2%84%E8%A7%88.png" alt="整机装配预览大图">
+        <img id="lightbox-img" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" alt="" loading="lazy" fetchpriority="low">
         <figcaption id="lightbox-caption" class="lightbox-caption"></figcaption>
       </figure>
       <div class="lightbox-controls">
@@ -575,7 +580,7 @@
   <div id="copy-toast" class="copy-toast" aria-hidden="true"></div>
   <div id="live-announcer" class="visually-hidden" aria-live="polite" aria-atomic="true"></div>
 
-  <script src="data/catalog.js"></script>
+  <script src="data/catalog.js" defer></script>
   <script src="scripts/app.js" defer></script>
 </body>
 </html>

@@ -111,7 +111,7 @@
     }
   }
 
-  function renderPieceSwitchers() {
+  function renderPieceSwitchers(options = {}) {
     const heroPills = $('#hero-piece-pills');
     const stickyPills = $('#sticky-piece-pills');
     const active = allEntries[activeEntryIndex];
@@ -144,12 +144,14 @@
       stickyBadge.classList.toggle('is-planned', active.kind === 'planned');
     }
 
-    // Keep active pill smoothly visible inside horizontal strip without scrolling page
-    const activeHeroBtn = heroPills?.querySelector('.piece-pill.is-active');
-    activeHeroBtn?.scrollIntoView({ block: 'nearest', inline: 'nearest', container: 'nearest' });
+    // Keep active pill smoothly visible when user switches pieces (avoid initial load scroll churn)
+    if (!options.isInitial) {
+      const activeHeroBtn = heroPills?.querySelector('.piece-pill.is-active');
+      activeHeroBtn?.scrollIntoView({ block: 'nearest', inline: 'nearest', container: 'nearest' });
+    }
   }
 
-  function renderHeroStage(entry) {
+  function renderHeroStage(entry, options = {}) {
     const stage = $('#catalog-top');
     const headline = $('#hero-headline');
     const specs = $('#hero-specs');
@@ -162,6 +164,7 @@
     const footerBom = $('#footer-link-bom');
     const rackWrap = $('#hero-rack-wrap');
     const rackImg = $('#hero-rack-img');
+    const rackSource = $('#hero-rack-source');
     const plannedStage = $('#hero-planned-stage');
     const scaleRuler = $('#hero-scale-ruler');
     const dimHWrap = $('#dim-height-wrap');
@@ -177,6 +180,9 @@
     const ticketsStack = $('#hero-tickets-stack');
 
     const isPlanned = entry.kind === 'planned';
+    if (options.isInitial && !isPlanned && activeEntryIndex === 0 && allEntries[1]?.kind === 'planned') {
+      return;
+    }
     stage?.classList.toggle('is-planned-view', isPlanned);
 
     if (!isPlanned) {
@@ -212,8 +218,22 @@
       if (dimH) dimH.textContent = `${piece.envelopeMm.h} mm`;
 
       if (rackImg && piece.heroPlate) {
-        rackImg.src = encodeAssetPath(piece.heroPlate);
-        rackImg.alt = `${piece.number} ${piece.title} ${piece.version} 整机装配模型`;
+        const nextSrc = encodeAssetPath(piece.heroPlate);
+        const nextWebp = piece.heroPlateWebp ? encodeAssetPath(piece.heroPlateWebp) : '';
+        if (rackSource) {
+          const curWebp = rackSource.getAttribute('srcset') || '';
+          if (curWebp !== nextWebp) {
+            if (nextWebp) rackSource.setAttribute('srcset', nextWebp);
+            else rackSource.removeAttribute('srcset');
+          }
+        }
+        if (rackImg.getAttribute('src') !== nextSrc) {
+          rackImg.src = nextSrc;
+        }
+        const nextAlt = `${piece.number} ${piece.title} ${piece.version} 整机装配模型`;
+        if (rackImg.alt !== nextAlt) {
+          rackImg.alt = nextAlt;
+        }
       }
 
       statusDot?.classList.remove('is-planned');
@@ -856,10 +876,10 @@
     }
   }
 
-  function renderActiveEntry() {
+  function renderActiveEntry(options = {}) {
     const entry = allEntries[activeEntryIndex];
-    renderPieceSwitchers();
-    renderHeroStage(entry);
+    renderPieceSwitchers(options);
+    renderHeroStage(entry, options);
     renderCatalogGrid();
 
     const gallerySection = $('#gallery-section');
@@ -911,7 +931,7 @@
   }
 
   document.addEventListener('DOMContentLoaded', () => {
-    renderActiveEntry();
+    renderActiveEntry({ isInitial: true });
     initTabs();
     initLightboxDialog();
     initInteractions();

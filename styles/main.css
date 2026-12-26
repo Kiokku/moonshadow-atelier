@@ -55,6 +55,7 @@ html {
   background: var(--bg-midnight);
   color: var(--ink-moon);
   scroll-behavior: smooth;
+  scrollbar-gutter: stable;
   scrollbar-color: rgba(200, 155, 77, 0.45) var(--bg-midnight);
 }
 
@@ -755,6 +756,10 @@ a {
   height: 11%;
   background: radial-gradient(ellipse at center, rgba(6, 10, 16, 0.72) 0%, transparent 72%);
   pointer-events: none;
+}
+
+.hero-rack-picture {
+  display: contents;
 }
 
 .hero-rack-plate {
@@ -3185,7 +3190,11 @@ dialog::backdrop {
     align-items: center;
   }
 
-  .hero-rack-plate {
+  .hero-rack-picture {
+  display: contents;
+}
+
+.hero-rack-plate {
     width: auto;
     max-width: 100%;
     height: auto;

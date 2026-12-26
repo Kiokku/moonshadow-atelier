@@ -17,6 +17,7 @@ window.ATELIER_CATALOG = {
       "subtitle": "3030/2020 欧标型材、18 mm 海洋板台面、双层长虹亚克力抽屉、顶灯洞洞板",
       "basePath": "furniture/coffee-corner",
       "heroPlate": "assets/plates/hero-coffee-rack.png",
+      "heroPlateWebp": "assets/plates/hero-coffee-rack.webp",
       "tutorialUrl": "furniture/coffee-corner/output/咖啡角置物架_3D模块化安装教程.html",
       "envelopeMm": {
         "w": 981.9,
