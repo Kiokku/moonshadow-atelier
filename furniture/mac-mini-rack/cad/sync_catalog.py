@@ -65,6 +65,15 @@ def main():
         'basePath': 'furniture/mac-mini-rack',
         'heroPlate': 'assets/plates/hero-mac-mini-rack.png',
         'heroPlateWebp': 'assets/plates/hero-mac-mini-rack.webp',
+        'heroPlateSize': [726, 858],
+        'dimAnchors': {
+            'fl': [0.1125, 0.8741],
+            'fr': [0.5145, 0.993],
+            'rr': [0.9283, 0.7774],
+            'topY': 0.036,
+            'topX': 0.983,
+            'rightX': 0.99,
+        },
         'tutorialUrl': 'furniture/mac-mini-rack/output/桌面光轴主机架_3D模块化安装教程.html',
         'envelopeMm': {
             'w': 250,

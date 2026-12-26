@@ -151,6 +151,105 @@
     }
   }
 
+  function renderHeroDimensions(piece) {
+    const svg = $('#hero-dim-svg');
+    const canvas = $('.center-stage');
+    const rackWrap = $('#hero-rack-wrap');
+    const rackImg = $('#hero-rack-img');
+    if (!svg || !canvas || !rackWrap) return;
+
+    if (!piece || !piece.dimAnchors) {
+      svg.hidden = true;
+      svg.innerHTML = '';
+      return;
+    }
+
+    svg.hidden = false;
+    const canvasRect = canvas.getBoundingClientRect();
+    const wrapRect = rackWrap.getBoundingClientRect();
+    if (canvasRect.width < 100 || canvasRect.height < 100 || wrapRect.width < 40 || getComputedStyle(svg).display === 'none') {
+      return;
+    }
+
+    const natW = piece.heroPlateSize?.[0] || rackImg?.naturalWidth || 719;
+    const natH = piece.heroPlateSize?.[1] || rackImg?.naturalHeight || 1065;
+    const scale = Math.min(wrapRect.width / natW, wrapRect.height / natH);
+    const drawW = natW * scale;
+    const drawH = natH * scale;
+    const drawX = (wrapRect.left - canvasRect.left) + (wrapRect.width - drawW) / 2;
+    const drawY = (wrapRect.top - canvasRect.top) + (wrapRect.height - drawH);
+
+    const a = piece.dimAnchors;
+    const pt = (u, v) => ({ x: drawX + u * drawW, y: drawY + v * drawH });
+    const fl = pt(a.fl[0], a.fl[1]);
+    const fr = pt(a.fr[0], a.fr[1]);
+    const rr = pt(a.rr[0], a.rr[1]);
+
+    const cw = canvasRect.width;
+    const ch = canvasRect.height;
+    const gapY = Math.max(15, Math.min(24, ch * 0.034));
+    const footClear = Math.max(6, ch * 0.011);
+    const tickOver = 4;
+    const labelDrop = Math.max(13, Math.min(18, ch * 0.026));
+
+    const w1 = { x: fl.x, y: fl.y + gapY };
+    const midCorner = { x: fr.x, y: fr.y + gapY };
+    const d2 = { x: rr.x, y: rr.y + gapY };
+
+    const wAngle = Math.atan2(midCorner.y - w1.y, midCorner.x - w1.x);
+    const wDeg = (wAngle * 180) / Math.PI;
+    const wMid = {
+      x: (w1.x + midCorner.x) / 2 - Math.sin(wAngle) * labelDrop,
+      y: (w1.y + midCorner.y) / 2 + Math.cos(wAngle) * labelDrop
+    };
+
+    const dAngle = Math.atan2(d2.y - midCorner.y, d2.x - midCorner.x);
+    const dDeg = (dAngle * 180) / Math.PI;
+    const dMid = {
+      x: (midCorner.x + d2.x) / 2 - Math.sin(dAngle) * labelDrop,
+      y: (midCorner.y + d2.y) / 2 + Math.cos(dAngle) * labelDrop
+    };
+
+    const gapX = Math.max(18, Math.min(30, cw * 0.025));
+    const xH = Math.min(cw - 24, drawX + a.rightX * drawW + gapX);
+    const yTop = drawY + a.topY * drawH;
+    const yBot = rr.y;
+    const topAnchorX = drawX + a.topX * drawW + 6;
+    const botAnchorX = rr.x + 10;
+    const hLabelX = Math.min(cw - 10, xH + Math.max(13, cw * 0.016));
+    const hLabelY = (yTop + yBot) / 2;
+
+    const f = (n) => n.toFixed(1);
+    svg.setAttribute('viewBox', `0 0 ${f(cw)} ${f(ch)}`);
+    svg.innerHTML = `
+      <g class="dim-group">
+        <!-- Vertical witness ticks from exact foot centers -->
+        <line class="dim-witness" x1="${f(fl.x)}" y1="${f(fl.y + footClear)}" x2="${f(w1.x)}" y2="${f(w1.y + tickOver)}"/>
+        <line class="dim-witness" x1="${f(fr.x)}" y1="${f(fr.y + footClear)}" x2="${f(midCorner.x)}" y2="${f(midCorner.y + tickOver)}"/>
+        <line class="dim-witness" x1="${f(rr.x)}" y1="${f(rr.y + footClear)}" x2="${f(d2.x)}" y2="${f(d2.y + tickOver)}"/>
+
+        <!-- Bottom width & depth lines strictly parallel to foot vectors -->
+        <line class="dim-line" x1="${f(w1.x)}" y1="${f(w1.y)}" x2="${f(midCorner.x)}" y2="${f(midCorner.y)}"/>
+        <line class="dim-line" x1="${f(midCorner.x)}" y1="${f(midCorner.y)}" x2="${f(d2.x)}" y2="${f(d2.y)}"/>
+        <circle class="dim-node" cx="${f(w1.x)}" cy="${f(w1.y)}" r="1.6"/>
+        <circle class="dim-node" cx="${f(midCorner.x)}" cy="${f(midCorner.y)}" r="1.8"/>
+        <circle class="dim-node" cx="${f(d2.x)}" cy="${f(d2.y)}" r="1.6"/>
+
+        <!-- Width & depth labels -->
+        <text class="dim-text" x="${f(wMid.x)}" y="${f(wMid.y)}" transform="rotate(${f(wDeg)} ${f(wMid.x)} ${f(wMid.y)})">${escapeHtml(String(piece.envelopeMm.w))} mm</text>
+        <text class="dim-text" x="${f(dMid.x)}" y="${f(dMid.y)}" transform="rotate(${f(dDeg)} ${f(dMid.x)} ${f(dMid.y)})">${escapeHtml(String(piece.envelopeMm.d))} mm</text>
+
+        <!-- Right height elevation line & horizontal witness hairlines -->
+        <line class="dim-witness-dashed" x1="${f(topAnchorX)}" y1="${f(yTop)}" x2="${f(xH - 6)}" y2="${f(yTop)}"/>
+        <line class="dim-witness-dashed" x1="${f(botAnchorX)}" y1="${f(yBot)}" x2="${f(xH - 6)}" y2="${f(yBot)}"/>
+        <line class="dim-line" x1="${f(xH)}" y1="${f(yTop)}" x2="${f(xH)}" y2="${f(yBot)}"/>
+        <line class="dim-cap" x1="${f(xH - 5)}" y1="${f(yTop)}" x2="${f(xH + 5)}" y2="${f(yTop)}"/>
+        <line class="dim-cap" x1="${f(xH - 5)}" y1="${f(yBot)}" x2="${f(xH + 5)}" y2="${f(yBot)}"/>
+        <text class="dim-text" x="${f(hLabelX)}" y="${f(hLabelY)}" transform="rotate(90 ${f(hLabelX)} ${f(hLabelY)})">${escapeHtml(String(piece.envelopeMm.h))} mm</text>
+      </g>
+    `;
+  }
+
   function renderHeroStage(entry, options = {}) {
     const stage = $('#catalog-top');
     const headline = $('#hero-headline');
@@ -167,12 +266,7 @@
     const rackSource = $('#hero-rack-source');
     const plannedStage = $('#hero-planned-stage');
     const scaleRuler = $('#hero-scale-ruler');
-    const dimHWrap = $('#dim-height-wrap');
-    const dimWLine = $('#dim-width-line');
-    const dimDLine = $('#dim-depth-line');
-    const dimW = $('#hero-dim-w');
-    const dimD = $('#hero-dim-d');
-    const dimH = $('#hero-dim-h');
+    const dimSvg = $('#hero-dim-svg');
     const statusDot = $('#hero-status-dot');
     const statusTitle = $('#hero-status-title');
     const statusDims = $('#hero-status-dims');
@@ -181,6 +275,7 @@
 
     const isPlanned = entry.kind === 'planned';
     if (options.isInitial && !isPlanned && activeEntryIndex === 0) {
+      renderHeroDimensions(entry.piece);
       return;
     }
     stage?.classList.toggle('is-planned-view', isPlanned);
@@ -210,16 +305,14 @@
       if (rackWrap) rackWrap.hidden = false;
       if (plannedStage) plannedStage.hidden = true;
       if (scaleRuler) scaleRuler.hidden = false;
-      if (dimHWrap) dimHWrap.hidden = false;
-      if (dimWLine) dimWLine.hidden = false;
-      if (dimDLine) dimDLine.hidden = false;
-      if (dimW) { dimW.hidden = false; dimW.textContent = `${piece.envelopeMm.w} mm`; }
-      if (dimD) { dimD.hidden = false; dimD.textContent = `${piece.envelopeMm.d} mm`; }
-      if (dimH) dimH.textContent = `${piece.envelopeMm.h} mm`;
 
       if (rackImg && piece.heroPlate) {
         const nextSrc = encodeAssetPath(piece.heroPlate);
         const nextWebp = piece.heroPlateWebp ? encodeAssetPath(piece.heroPlateWebp) : '';
+        if (piece.heroPlateSize) {
+          rackImg.width = piece.heroPlateSize[0];
+          rackImg.height = piece.heroPlateSize[1];
+        }
         if (rackSource) {
           const curWebp = rackSource.getAttribute('srcset') || '';
           if (curWebp !== nextWebp) {
@@ -235,6 +328,7 @@
           rackImg.alt = nextAlt;
         }
       }
+      renderHeroDimensions(piece);
 
       statusDot?.classList.remove('is-planned');
       if (statusTitle) statusTitle.textContent = `${piece.version} · ${piece.summary.oemParts} 件无碰撞`;
@@ -314,11 +408,7 @@
       if (rackWrap) rackWrap.hidden = true;
       if (plannedStage) plannedStage.hidden = false;
       if (scaleRuler) scaleRuler.hidden = true;
-      if (dimHWrap) dimHWrap.hidden = true;
-      if (dimWLine) dimWLine.hidden = true;
-      if (dimDLine) dimDLine.hidden = true;
-      if (dimW) dimW.hidden = true;
-      if (dimD) dimD.hidden = true;
+      if (dimSvg) dimSvg.hidden = true;
 
       const stageNum = $('#planned-stage-num');
       const stageProfile = $('#planned-stage-profile');
@@ -1011,5 +1101,16 @@
     initTabs();
     initLightboxDialog();
     initInteractions();
+
+    const heroCanvas = $('.center-stage');
+    if (heroCanvas && 'ResizeObserver' in window) {
+      const ro = new ResizeObserver(() => {
+        const cur = allEntries[activeEntryIndex];
+        if (cur && cur.kind === 'built') {
+          renderHeroDimensions(cur.piece);
+        }
+      });
+      ro.observe(heroCanvas);
+    }
   });
 })();

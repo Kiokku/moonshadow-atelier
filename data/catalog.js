@@ -18,6 +18,15 @@ window.ATELIER_CATALOG = {
       "basePath": "furniture/coffee-corner",
       "heroPlate": "assets/plates/hero-coffee-rack.png",
       "heroPlateWebp": "assets/plates/hero-coffee-rack.webp",
+      "heroPlateSize": [719, 1065],
+      "dimAnchors": {
+        "fl": [0.04, 0.9192],
+        "fr": [0.7609, 0.9915],
+        "rr": [0.958, 0.9493],
+        "topY": 0.038,
+        "topX": 0.985,
+        "rightX": 0.986
+      },
       "tutorialUrl": "furniture/coffee-corner/output/咖啡角置物架_3D模块化安装教程.html",
       "envelopeMm": {
         "w": 981.9,
@@ -1227,6 +1236,15 @@ window.ATELIER_CATALOG = {
       "basePath": "furniture/mac-mini-rack",
       "heroPlate": "assets/plates/hero-mac-mini-rack.png",
       "heroPlateWebp": "assets/plates/hero-mac-mini-rack.webp",
+      "heroPlateSize": [726, 858],
+      "dimAnchors": {
+        "fl": [0.1125, 0.8741],
+        "fr": [0.5145, 0.993],
+        "rr": [0.9283, 0.7774],
+        "topY": 0.036,
+        "topX": 0.983,
+        "rightX": 0.99
+      },
       "tutorialUrl": "furniture/mac-mini-rack/output/桌面光轴主机架_3D模块化安装教程.html",
       "envelopeMm": {
         "w": 250,

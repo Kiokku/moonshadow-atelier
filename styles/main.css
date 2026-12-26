@@ -771,92 +771,54 @@ a {
   filter: drop-shadow(0 18px 26px rgba(0, 0, 0, 0.56));
 }
 
-/* Orthographic Dimension Callouts */
-.dim-height-label {
+/* Orthographic Dimension Callouts (SVG aligned dynamically to each piece's feet & roof) */
+.hero-dim-svg {
   position: absolute;
-  left: 93.35%;
-  top: 14.81%;
-  width: 4.4%;
-  height: 70.11%;
-  display: flex;
-  align-items: center;
-  justify-content: center;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
   pointer-events: none;
+  z-index: 3;
 }
 
-.dim-vline {
-  position: absolute;
-  left: 16%;
-  top: 0;
-  bottom: 0;
-  width: 1px;
-  background: rgba(188, 200, 212, 0.62);
+.hero-dim-svg .dim-line {
+  stroke: rgba(188, 202, 216, 0.62);
+  stroke-width: 1;
+  fill: none;
 }
 
-.dim-vline::before,
-.dim-vline::after {
-  content: "";
-  position: absolute;
-  left: -5px;
-  width: 11px;
-  height: 1px;
-  background: rgba(188, 200, 212, 0.76);
+.hero-dim-svg .dim-witness {
+  stroke: rgba(182, 196, 210, 0.34);
+  stroke-width: 1;
+  fill: none;
 }
 
-.dim-vline::before { top: 0; }
-.dim-vline::after { bottom: 0; }
+.hero-dim-svg .dim-witness-dashed {
+  stroke: rgba(182, 196, 210, 0.24);
+  stroke-width: 1;
+  stroke-dasharray: 2.5 3.5;
+  fill: none;
+}
 
-.dim-vtext {
-  position: relative;
-  left: 0.32cqw;
-  writing-mode: vertical-rl;
+.hero-dim-svg .dim-cap {
+  stroke: rgba(196, 208, 222, 0.78);
+  stroke-width: 1;
+  fill: none;
+}
+
+.hero-dim-svg .dim-node {
+  fill: rgba(200, 155, 77, 0.82);
+}
+
+.hero-dim-svg .dim-text {
   font-family: var(--font-mono);
   font-size: 0.90cqw;
   font-weight: 500;
   letter-spacing: 0.04em;
-  color: #c6d0da;
-}
-
-.dim-width-line {
-  position: absolute;
-  left: 44.5%;
-  top: 85.4%;
-  width: 34.5%;
-  height: 1px;
-  background: rgba(182, 196, 210, 0.52);
-  transform: rotate(10.5deg);
-  pointer-events: none;
-}
-
-.dim-depth-line {
-  position: absolute;
-  left: 81.2%;
-  top: 85.4%;
-  width: 12.8%;
-  height: 1px;
-  background: rgba(182, 196, 210, 0.52);
-  transform: rotate(-28deg);
-  pointer-events: none;
-}
-
-.dim-width-label {
-  position: absolute;
-  left: 59.6%;
-  top: 86.7%;
-  font-family: var(--font-sans);
-  font-size: 0.96cqw;
-  color: #b4bfc9;
-  transform: rotate(10deg);
-}
-
-.dim-depth-label {
-  position: absolute;
-  left: 87.2%;
-  top: 87.4%;
-  font-family: var(--font-mono);
-  font-size: 0.88cqw;
-  color: #c2ccd6;
-  transform: rotate(-27deg);
+  fill: #c4ced8;
+  text-anchor: middle;
+  dominant-baseline: central;
 }
 
 /* ---------- RIGHT ARCHIVAL TICKET PANEL (x: 78.27%, w: 21.73%) ---------- */
@@ -3191,11 +3153,7 @@ dialog::backdrop {
   }
 
   .hero-scale-ruler,
-  .dim-height-label,
-  .dim-width-line,
-  .dim-depth-line,
-  .dim-width-label,
-  .dim-depth-label {
+  .hero-dim-svg {
     display: none;
   }
 
